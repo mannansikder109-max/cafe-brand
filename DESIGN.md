@@ -275,6 +275,16 @@ Ratios use the same WCAG relative-luminance formula and the dark hex values from
 | Border #4a3c32 on background #15110e | 1.77:1 | Decorative hairline only; never text |
 | Border #4a3c32 on surface #1e1814 | 1.66:1 | Decorative hairline only; never text |
 
+## Contrast safety margins
+
+The tightest text pairing in the current palette is **`--color-accent` on `--color-surface-subtle` (light mode) at 5.03:1**. The internal floor is **5:1**, leaving a margin of **0.03** above the floor — **tight**. Any change to `--color-accent` or `--color-surface-subtle` must re-verify this pair before the change is accepted.
+
+## Focus ring contract
+
+- The global focus ring uses **`outline-offset: 2px`**.
+- The ring is tested against the surrounding surface (**7.98:1** for `--color-focus-ring` on `--color-surface-subtle`), not against the element's own background.
+- If `outline-offset` is changed to **0**, the focus-vs-accent contrast (**1.59:1**) becomes relevant and would fail WCAG 1.4.11 Non-text Contrast.
+
 ## 10. Assumptions and open items
 
 - No existing brand colours, logo, fonts, or imagery were present in the project, so the palette and type stacks above are proposals derived only from the stated direction.
