@@ -14,7 +14,7 @@
 - [x] **Step 5 — About, opening hours, and location.** Build three uniquely labelled sections with placeholder-only facts and an asymmetric desktop / single-column mobile layout.
 - [x] **Step 2–5 retrofit — Modern baseline.** DONE. Bounded additive retrofit of the completed Steps 2–5: layered tokens, automatic light/dark mode, semantic aliases, modern head metadata, global focus ring, container-query menu enhancement, and crawl files. Not Step 6; no form work.
 - [x] **Step 6 — Booking form (accessible, modern).** DONE. Add a dialog-based front-end booking mockup with native validation, token-only light/dark styling, a visible no-send notice, and a recorded 56rem/64rem pre-check.
-- [ ] **Step 7 — Accessibility.** Check headings, contrast, focus states, alt text, and keyboard navigation.
+- [x] **Step 7 — Logo, SVG assets, and images (modern).** DONE. Reuse the existing text wordmark and label it temporary; no SVG, raster, or font asset exists, so asset cleanup, responsive variants, and LCP preload are recorded as not applicable or deferred.
 - [ ] **Step 8 — Assets and performance.** Optimize images/SVGs/fonts that already exist; avoid adding unverified assets.
 - [ ] **Step 9 — Testing.** Run the project's documented test/build commands and record only verified results.
 - [ ] **Step 10 — Final review.** Re-check all pages, confirm no user content was overwritten, and summarize verified outcomes.
@@ -88,9 +88,65 @@
 
 These are **not reported as passing**. Static checks and width arithmetic cannot substitute for a rendering engine.
 
+## Step 7 record — Logo, SVG assets, and images
+
+**Status:** Step 7 DONE.
+
+**Scope guard:** No image, SVG, or font asset exists in the project. No image was added, replaced, generated, or deleted. No package, framework, build tool, or new font was added. The existing text wordmark is preserved and now visibly labelled temporary.
+
+### Pre-change asset audit
+
+- `index.html`: the existing brand was a text link, `Bloom Cafe`; no `<img>`, `<picture>`, `<source>`, `<svg>`, hero image, or image preload existed.
+- All three CSS files: no `url()`, `background-image`, or active @font-face declarations. The only image-like elements are the existing CSS `.media-placeholder` blocks, which are `role="img"` boxes with no network payload.
+- Filesystem: no `.png`, `.jpg`, `.jpeg`, `.webp`, `.avif`, `.gif`, `.svg`, `.woff`, `.woff2`, `.ttf`, or `.otf` files.
+- Therefore logo/SVG/image/font optimization is mostly not applicable; no asset was invented to fill the gap.
+
+### Implementation and deferrals
+
+| Task | Result |
+|---|---|
+| Logo | Reused the existing text wordmark `Bloom Cafe`; added a visible `(temporary)` status and an HTML comment. The wordmark inherits `--color-ink` through the existing `.brand` colour; the status uses `--color-muted`. No SVG logo exists, so `fill="currentColor"` and SVG `title`/`role="img"` rules were not applicable. |
+| SVG hygiene | 0 SVG files. No `<metadata>`, comments, editor attributes, or 5 KB limit issue to clean. `svgo` is not installed or available in `PATH`; it was not run. |
+| Responsive images | 0 `<img>` elements. No `width`/`height`, `decoding`, `loading`, `srcset`, `sizes`, or `<picture>` changes were possible. |
+| Alternative formats | `cwebp` and `avifenc` are not installed or available in `PATH`; no AVIF/WebP variants were generated. No original image exists to preserve or replace. |
+| Hero / LCP | 0 hero images and 0 preload links. No `fetchpriority="high"` or image preload was added because no URL or asset exists; no URL was fabricated. |
+| Aspect ratio | Existing CSS placeholders already use `aspect-ratio: 4 / 3` (café) and `16 / 11` (map); no image container was needed. |
+| Alt text | No raster or informative image exists. Existing `role="img"` placeholder labels remain; no unseen content was described. |
+| Fonts | 0 active @font-face declarations; system stacks only. No new fonts were introduced. Subsetting is not applicable; no external font tool was needed. |
+
+### Image budget — initial viewport
+
+| Asset | Format | Size | Loading strategy |
+|---|---|---:|---|
+| None | — | 0 KB | No image request |
+
+- **Total image payload:** 0 KB per viewport, below the 500 KB limit.
+- Existing café/map blocks are CSS placeholders with 0 KB network payload; they are not stored images.
+
+### Tests actually run
+
+| Check | Result |
+|---|---|
+| Static asset scan | PASS: 0 image/SVG/font files; 0 `<img>`/`<picture>`/`<source>`/`<svg>`; 0 `url()`/`background-image`; no active @font-face rules. |
+| Logo semantics | PASS: the existing text wordmark is still the link; the visible `(temporary)` label is present; no image logo or invented SVG. |
+| Token/contrast check | PASS by arithmetic: wordmark `--color-ink` on `--color-surface` is 16.50:1 light / 15.01:1 dark; temporary status `--color-muted` on surface is 6.41:1 light / 9.12:1 dark. |
+| HTML structure | PASS: no unclosed tags or duplicate IDs; no `<img>` or preload-link elements. |
+| CSS structure | PASS: brace counts balanced; all `var()` names in the changed brand block resolve. |
+| HTTP smoke test | PASS: `/`, CSS files, `js/booking.js`, `robots.txt`, and `sitemap.xml` return 200; no image requests exist. |
+| SVGO / converters | NOT RUN: `svgo`, `cwebp`, and `avifenc` are not available in `PATH`. No install was attempted. |
+
+### Browser tests skipped
+
+- 320px / 375px / 768px / 1440px rendered widths: no horizontal scroll and image cropping cannot be confirmed without a browser. Static scan found no image assets and CSS uses fluid containers.
+- Network panel: no browser; no image requests exist to inspect.
+- Cache-disabled hero reload / CLS / Lighthouse: no browser and no hero image; not run.
+- Dark-mode logo: static token contrast checked; actual rendered logo visibility not tested.
+
+These are **not reported as passing**. There is no hero or below-fold image to lazy-load, so the LCP/lazy-load checks are not applicable rather than verified.
+
 ## Step 2–5 retrofit record
 
-**Status:** DONE (Step 5R). Step 6 was completed separately; see the **Step 6 record** above.
+**Status:** DONE (Step 5R). Steps 6–7 were completed separately; see the **Step 6 record** and **Step 7 record** above.
 
 **Scope guard:** This retrofit is additive. No approved copy, business fact, menu item, price, heading, landmark, or content order was changed. No framework, package, build tool, JavaScript, image, font, or SVG was added.
 
@@ -114,7 +170,7 @@ These are **not reported as passing**. Static checks and width arithmetic cannot
 
 **Skip-link CSS:** No new CSS file was needed. The existing `.skip-link` rules remain in `css/site.css`; Step 5R added a `:focus` fallback alongside `:focus-visible` and preserved the 8px focus radius. The link is still the first focusable item in `body` and targets `#main`.
 
-**Head/meta:** Added exactly two `meta name="theme-color"` tags: light `#faf6f0` and dark `#15110e`. `<html lang="en">` matches the English page copy. Hero image preload was skipped because Step 3 contains no hero image URL or asset; deferred to Step 7.
+**Head/meta:** Added exactly two `meta name="theme-color"` tags: light `#faf6f0` and dark `#15110e`. `<html lang="en">` matches the English page copy. Hero image preload was skipped because Step 3 contains no hero image URL or asset; Step 7 confirmed that no hero image or preload exists.
 
 ### Tokens added, retained, renamed, and aliased
 
@@ -169,11 +225,11 @@ These are **not reported as passing**. Static checks and width arithmetic cannot
 
 | Item | Outcome / reason |
 |---|---|
-| Hero image preload | Deferred to Step 7. No hero image element, URL, or asset exists in Step 3. |
+| Hero image preload | Deferred at Step 5R. Step 7 confirmed no hero image element, URL, or asset exists, so no preload was added. |
 | `vh` to `dvh` replacement in hero/header sizing | Not applicable. Static scan found zero `vh` declarations in the project. |
 | Mobile nav refactor to `<dialog>`/popover | Not applicable. Navigation is native non-JS HTML and CSS already. |
 | Form-specific WCAG criteria (3.3.1, 3.3.3, 3.3.4) | Deferred to Step 6 at the time. Completed in Step 6; see the Step 6 record. |
-| Rendered browser checks (light/dark, tab, focus, console, 320/1440 reflow, container reflow) | Deferred to Step 7/9. No browser or layout engine is available in this environment; only static audits and an HTTP smoke test were run. |
+| Rendered browser checks (light/dark, tab, focus, console, 320/1440 reflow, container reflow) | Deferred to Step 9. No browser or layout engine is available in this environment; Step 7 performed static asset checks only. |
 | Production sitemap URL | Deferred until a real origin is supplied. Both crawl files use the required `[to confirm]` placeholder. |
 | Manual theme toggle / stored preference | Not implemented. The approved strategy is automatic system preference only; no JavaScript was added. |
 | `prefers-reduced-transparency` / `prefers-reduced-data` runtime branches | No code branch needed yet: all surfaces are opaque, and no images, video, web fonts, or autoplay media exist. The policy is documented for future assets. |
