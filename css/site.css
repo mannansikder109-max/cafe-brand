@@ -40,7 +40,6 @@ video {
   font-weight: 600;
   text-decoration: none;
   transform: translateY(calc(-100% - var(--space-8)));
-  transition: transform var(--duration-fast) var(--ease-standard);
 }
 
 .skip-link:focus,
@@ -80,7 +79,6 @@ video {
   font-weight: 600;
   letter-spacing: var(--tracking-brand);
   text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-standard);
 }
 
 .brand__status {
@@ -120,9 +118,6 @@ video {
   font-weight: 500;
   letter-spacing: var(--tracking-ui);
   text-decoration: none;
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
 }
 
 .nav-list a:hover {
@@ -198,9 +193,6 @@ video {
   text-decoration: none;
   appearance: none;
   cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-standard);
 }
 
 .button:hover {
@@ -292,6 +284,25 @@ video {
   padding: var(--space-6);
   background-color: var(--color-surface-muted);
   border-color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .menu-card:hover {
+    border-color: var(--color-on-surface-muted);
+  }
+
+  .menu-card--featured:hover {
+    border-color: var(--color-accent-strong);
+  }
+}
+
+/* Future-proof focus feedback if a card ever gains an interactive child. */
+.menu-card:focus-within {
+  border-color: var(--color-on-surface-muted);
+}
+
+.menu-card--featured:focus-within {
+  border-color: var(--color-accent-strong);
 }
 
 .menu-card__title {
@@ -445,6 +456,8 @@ body:has(.booking-dialog[open]) {
   color: var(--color-on-surface);
   font-family: var(--font-body);
   line-height: var(--leading-body);
+  opacity: 1;
+  transform: translateY(0);
   overflow: auto;
   overscroll-behavior: contain;
 }
@@ -590,4 +603,160 @@ body:has(.booking-dialog[open]) {
 
 .booking-form__submit {
   width: 100%;
+}
+
+/* Motion -----------------------------------------------------------------
+   All transitions are opt-in. The default state is fully visible and
+   usable, including for reduced-motion and no-CSS-support users. */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  a {
+    transition:
+      color var(--duration-fast) var(--ease-standard),
+      text-decoration-thickness var(--duration-fast) var(--ease-standard);
+  }
+
+  .skip-link {
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .brand {
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .nav-list a {
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .button {
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .menu-card {
+    transition: border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .booking-dialog {
+    transition-property: opacity, transform;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-standard);
+    transition-behavior: allow-discrete;
+  }
+
+  .booking-dialog::backdrop {
+    transition-property: opacity;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-standard);
+    transition-behavior: allow-discrete;
+  }
+
+  .booking-dialog:not([open]) {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+
+  .booking-dialog:not([open])::backdrop {
+    opacity: 0;
+  }
+
+  /* Closing needs the discrete display/overlay properties at the end. */
+  @supports (transition-behavior: allow-discrete) {
+    .booking-dialog {
+      transition-property: opacity, transform, display, overlay;
+    }
+
+    .booking-dialog::backdrop {
+      transition-property: opacity, display, overlay;
+    }
+  }
+
+  /* Entrance starts from the closed state; only entered from display:none. */
+  @starting-style {
+    .booking-dialog[open] {
+      opacity: 0;
+      transform: translateY(var(--space-2));
+    }
+
+    .booking-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* Reduced motion: final state only, no timed motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Reduced transparency: no blur, and a more opaque backdrop. */
+@media (prefers-reduced-transparency: reduce) {
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .booking-dialog,
+  .booking-dialog::backdrop {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .booking-dialog::backdrop {
+    opacity: 0.85;
+  }
+}
+
+/* Higher contrast: strengthen dividers and secondary text. */
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: #9b7f68;
+    --color-on-surface-muted: #4a3c32;
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  @media (prefers-contrast: more) {
+    :root {
+      --color-border: light-dark(#9b7f68, #8b7360);
+      --color-on-surface-muted: light-dark(#4a3c32, #ecdfd1);
+    }
+  }
+}
+
+@supports not (color: light-dark(white, black)) {
+  @media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+    :root {
+      --color-border: #8b7360;
+      --color-on-surface-muted: #ecdfd1;
+    }
+  }
+}
+
+/* Reduced data: there is no hero image or background-image request today.
+   Keep future decorative backgrounds off the main surfaces. */
+@media (prefers-reduced-data: reduce) {
+  .hero,
+  .site-header,
+  .booking-dialog {
+    background-image: none;
+  }
 }

@@ -15,7 +15,7 @@
 - [x] **Step 2–5 retrofit — Modern baseline.** DONE. Bounded additive retrofit of the completed Steps 2–5: layered tokens, automatic light/dark mode, semantic aliases, modern head metadata, global focus ring, container-query menu enhancement, and crawl files. Not Step 6; no form work.
 - [x] **Step 6 — Booking form (accessible, modern).** DONE. Add a dialog-based front-end booking mockup with native validation, token-only light/dark styling, a visible no-send notice, and a recorded 56rem/64rem pre-check.
 - [x] **Step 7 — Logo, SVG assets, and images (modern).** DONE. Reuse the existing text wordmark and label it temporary; no SVG, raster, or font asset exists, so asset cleanup, responsive variants, and LCP preload are recorded as not applicable or deferred.
-- [ ] **Step 8 — Assets and performance.** Optimize images/SVGs/fonts that already exist; avoid adding unverified assets.
+- [x] **Step 8 — Motion and interaction (modern).** DONE. Add guarded CSS-only hover/focus animation, a dialog entrance/exit with @starting-style and allow-discrete, and global reduced-motion, reduced-transparency, contrast, and reduced-data guards. No JavaScript reveal or parallax.
 - [ ] **Step 9 — Testing.** Run the project's documented test/build commands and record only verified results.
 - [ ] **Step 10 — Final review.** Re-check all pages, confirm no user content was overwritten, and summarize verified outcomes.
 
@@ -143,6 +143,53 @@ These are **not reported as passing**. Static checks and width arithmetic cannot
 - Dark-mode logo: static token contrast checked; actual rendered logo visibility not tested.
 
 These are **not reported as passing**. There is no hero or below-fold image to lazy-load, so the LCP/lazy-load checks are not applicable rather than verified.
+
+## Step 8 record — Motion and interaction
+
+**Status:** Step 8 DONE.
+
+**Scope guard:** CSS-only motion. No JavaScript was added or changed for reveal; no parallax, scroll-driven reveal, framework, font, image, or build tool was added. No HTML was changed. All non-default motion states are redundant visual feedback; the page remains usable and visible without motion.
+
+### Implementation
+
+| Area | Result |
+|---|---|
+| Transition scope | Removed unguarded transitions from `typography.css` and component rules. Every motion transition now lives inside `@media (prefers-reduced-motion: no-preference)`. The only other `transition-*` declarations are the reduce guard's mandated `0.01ms` duration and `0ms` delay overrides. |
+| Links and buttons | `a`, `.brand`, `.nav-list a`, `.button`, and `.skip-link` use `--duration-fast` (120ms) for colour, background, underline thickness, or transform. Focus outlines remain in `tokens.css` and are not transitioned. |
+| Menu cards | `.menu-card` border colour transitions at `--duration-fast` (120ms). Hover adds only a redundant border cue; cards remain non-clickable `article` elements with no pointer cursor or hover-only copy. `:focus-within` is future-proofing for an interactive child; no card is made focusable. |
+| Dialog entrance / exit | The open dialog is `opacity: 1` and `transform: translateY(0)`. Under no-preference, `:not([open])` uses opacity 0 and a `--space-2` offset. `@starting-style` supplies the opening state. `display` and `overlay` are added through `transition-behavior: allow-discrete` inside `@supports` so closing can animate too. |
+| Reduced motion | Global reduce block sets animation and transition duration to `0.01ms`, delay to `0ms`, one iteration, and scroll behaviour to `auto`. All entry/exit rules are inside no-preference, so a reduced-motion dialog opens visible with no transition. |
+| Reduced transparency | No backdrop blur existed. A defensive `backdrop-filter: none` applies to all elements and the dialog/backdrop; the dialog surface stays a solid `--color-surface-raised` and the backdrop opacity rises to 0.85. |
+| More contrast | Token overrides in the preference media query: light border `#9b7f68` and muted `#4a3c32`; dark border `#8b7360` and muted `#ecdfd1`. Static contrast arithmetic: border 3.16–3.67:1 light and 3.54–4.22:1 dark; muted 8.97–10.43:1 light and 12.04–14.34:1 dark. |
+| Reduced data | No hero image and no CSS `background-image` request exist. The guard sets `background-image: none` on the hero, header, and dialog for any future decorative background. CSS cannot stop a real `img` request; there is no image to stop. |
+| Scroll reveal / parallax | **Skipped intentionally.** The page is complete without reveal; no `animation-timeline`, view-timeline, reveal class, JavaScript observer, or parallax exists. No content is hidden pending scroll. |
+| `@property` motion tokens | `--duration-fast`, `--duration-base`, `--duration-slow`, and `--duration-reveal` are registered as `time` with initial values 120/200/320/480ms. Motion uses only fast and base; the tokens are consumed as transition durations, not animated themselves. Static audit only; browser interpolation was not exercised. |
+
+### Tests actually run
+
+| Check | Result |
+|---|---|
+| Transition guard scan | PASS: 0 motion `transition-*` declarations outside the no-preference block, excluding the reduce guard. All component transitions were moved into it. |
+| Duration audit | PASS: links/buttons/menu use 120ms; dialog uses 200ms; both ≤250ms. No hardcoded transition milliseconds outside the mandated reduce guard. |
+| CSS structure | PASS: brace depth 0 in all three files; `tokens.css` 21/21, `typography.css` 15/15, `site.css` 127/127. This is a structural scan, not a full CSS parser or render. |
+| HTML structure | PASS: parser found no unclosed tags or duplicate IDs; no HTML was changed. |
+| Dialog state audit | PASS by static inspection: base open state is visible; `opacity: 0` appears only for the closed/starting dialog states inside no-preference; `display`/`overlay` are only added under the `allow-discrete` supports query. |
+| Contrast arithmetic | PASS: high-contrast tokens exceed 3:1 for the border and 4.5:1 for muted text across the surfaces where they are used. |
+| JavaScript syntax | PASS: `node --check js/booking.js`. No JavaScript was changed. |
+| HTTP smoke test | PASS: `/`, all CSS files, `js/booking.js`, `robots.txt`, and `sitemap.xml` return 200. |
+| `git diff --check` | PASS. |
+
+### Browser tests skipped
+
+- OS setting → `prefers-reduced-motion: reduce`: **not run**. No browser/layout engine is available. Static inspection confirms the reduce block disables timed motion and the dialog has no starting-state opacity outside no-preference.
+- DevTools → `prefers-reduced-transparency: reduce`: **not run**. No browser is available, so the preference cannot be emulated; `prefers-reduced-transparency` support is also unverified.
+- DevTools → `prefers-contrast: more`: **not run**. No browser is available; the token arithmetic above is the only contrast check.
+- Open and close the dialog: **not run**. Entrance/exit behaviour and `allow-discrete` support are unverified in a renderer.
+- Hover a menu card: **not run**. The transition declaration is present, but no rendered hover was observed.
+- Keyboard Tab → focus ring: **not run**. Static inspection confirms the focus ring has no transition; actual tab order and ring rendering were not exercised.
+- `prefers-reduced-data`: **not run**. No browser is available to emulate it; there are no image requests to observe.
+
+These are reported as **not run**, not passing. No browser is available in this environment, so none of the OS/DevTools preference emulations could be performed.
 
 ## Step 2–5 retrofit record
 
