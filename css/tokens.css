@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Bloom Cafe Brand — Design Tokens
+   Single source of design values. Light theme only.
+   Pattern: sRGB hex is declared first as the fallback; oklch() upgrades the
+   same variable inside @supports, so browsers without oklch() keep the hex.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Colour: sRGB hex fallbacks ---------- */
+  --color-bg: #faf6f0;              /* warm paper canvas */
+  --color-surface: #fffdfa;         /* cards, header, fields */
+  --color-surface-muted: #f3ebe2;   /* quiet bands, placeholders */
+  --color-ink: #241c17;             /* primary text */
+  --color-muted: #6a5b50;           /* secondary text, metadata */
+  --color-line: #e6dacd;            /* hairlines and dividers (decorative) */
+  --color-accent: #b04a2a;          /* terracotta: primary accent */
+  --color-accent-strong: #7a2e14;   /* hover/pressed, focus ring */
+  --color-olive: #566345;           /* secondary accent: tags, categories */
+  --color-on-accent: #fffdfa;       /* text on accent fills */
+  --color-focus: #7a2e14;
+
+  /* ---------- Typography ---------- */
+  --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.625rem, 1.35rem + 1.2vw, 2.125rem);
+  --text-3xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --text-display: clamp(2.75rem, 1.6rem + 5.2vw, 5.25rem);
+
+  --leading-display: 1.02;
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-body: 1.6;
+  --leading-small: 1.45;
+  --tracking-display: -0.03em;
+  --tracking-brand: -0.01em;
+  --tracking-ui: 0.02em;
+  --tracking-label: 0.08em;
+  --underline-thin: 0.08em;
+  --underline-thick: 0.12em;
+  --underline-offset: 0.16em;
+  --press-shift: 0.0625rem;
+
+  /* ---------- Spacing: 4px base ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --space-section: clamp(3rem, 6vw, 6rem);
+  --gutter: clamp(1rem, 4vw, 3rem);
+
+  /* ---------- Radii ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* ---------- Layout ---------- */
+  --content-narrow: 42rem;
+  --content-max: 72rem;
+  --content-wide: 84rem;
+  --measure-prose: 65ch;
+  --tap-target: 2.75rem;
+  --border-width: 1px;
+
+  /* ---------- Focus ring ---------- */
+  --focus-ring-color: var(--color-focus);
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --duration-reveal: 480ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* oklch() upgrades — hex equivalents kept in comments for reference. */
+@supports (color: oklch(0% 0 0)) {
+  :root {
+    --color-bg: oklch(97.46% 0.0090 78.28);            /* #faf6f0 */
+    --color-surface: oklch(99.47% 0.0045 78.30);       /* #fffdfa */
+    --color-surface-muted: oklch(94.39% 0.0148 70.88); /* #f3ebe2 */
+    --color-ink: oklch(23.43% 0.0157 53.75);           /* #241c17 */
+    --color-muted: oklch(48.25% 0.0261 58.34);         /* #6a5b50 */
+    --color-line: oklch(89.44% 0.0220 69.76);          /* #e6dacd */
+    --color-accent: oklch(53.79% 0.1412 37.69);        /* #b04a2a */
+    --color-accent-strong: oklch(40.66% 0.1127 38.40); /* #7a2e14 */
+    --color-olive: oklch(48.00% 0.0488 127.18);        /* #566345 */
+    --color-on-accent: oklch(99.47% 0.0045 78.30);     /* #fffdfa */
+    --color-focus: oklch(40.66% 0.1127 38.40);         /* #7a2e14 */
+  }
+}
