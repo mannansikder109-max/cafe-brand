@@ -127,7 +127,7 @@ No new business-fact placeholders were added. All Step 2–5 placeholders remain
 | HTML structure | PASS: `lang="en"`; two theme-color metas; skip link is the first focusable element; `<main id="main">` exists; no unclosed tags detected; all in-page anchors resolve; no form or script. |
 | Crawl files | PASS: `robots.txt` has `User-agent: *`, `Allow: /`, and the placeholder sitemap line; `sitemap.xml` parses as XML and contains one `<loc>` entry. |
 | `vh` / JS / SVG scan | `vh` occurrences: none. JS files: none. SVG files: none. |
-| Light/dark contrast (sRGB hex from `light-dark()`) | 12 light/dark pairs parsed; 21 component-pair checks all pass in both themes: body/UI text at least 4.5:1, focus ring at least 3:1, accent fills with on-accent text at least 4.5:1. Lowest tested text ratio: light accent on surface-subtle 4.61:1. Lowest tested focus ratio: light focus on surface-subtle 7.98:1. |
+| Light/dark contrast (sRGB hex from `light-dark()`) | 12 light/dark pairs parsed; 21 component-pair checks all pass in both themes: body/UI text at least 4.5:1, focus ring at least 3:1, accent fills with on-accent text at least 4.5:1. Lowest tested text ratio: light accent on surface-subtle 5.03:1. Lowest tested focus ratio: light focus on surface-subtle 7.98:1. |
 | Local HTTP smoke test | PASS: `/` and `/index.html` 200 text/html; all three CSS files 200 text/css; `robots.txt` 200 text/plain; `sitemap.xml` 200 text/xml. |
 | Git | Local repo initialized; baseline commit `ba602f3` created. Retrofit commit recorded after these checks. |
 

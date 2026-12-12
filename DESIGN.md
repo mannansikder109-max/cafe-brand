@@ -44,7 +44,7 @@ The project contained no existing site files or identifiable brand colours, so t
 | --color-ink | #241c17 | oklch(23.43% 0.0157 53.75) | Primary text and icons |
 | --color-muted | #6a5b50 | oklch(48.25% 0.0261 58.34) | Secondary text, metadata, captions |
 | --color-line | #e6dacd | oklch(89.44% 0.0220 69.76) | Hairline borders and dividers only |
-| --color-accent | #b04a2a | oklch(53.79% 0.1412 37.69) | Terracotta: primary accent, links, primary actions |
+| --color-accent | #a94424 | oklch(51.77% 0.1406 37.65) | Terracotta: primary accent, links, primary actions |
 | --color-accent-strong | #7a2e14 | oklch(40.66% 0.1127 38.40) | Hover/pressed accent, focus ring |
 | --color-olive | #566345 | oklch(48.00% 0.0488 127.18) | Olive: secondary accent, tags, categories |
 | --color-on-accent | #fffdfa | oklch(99.47% 0.0045 78.30) | Text on accent and olive fills |
@@ -63,7 +63,7 @@ The retrofit keeps every Step 2 token name. Non-overlapping legacy names now poi
 | --color-on-surface | #241c17 | --color-ink |
 | --color-on-surface-muted | #6a5b50 | --color-muted |
 | --color-border | #e6dacd | --color-line |
-| --color-accent | #b04a2a | retained |
+| --color-accent | #a94424 | retained |
 | --color-accent-hover | #7a2e14 | --color-accent-strong |
 | --color-secondary | #566345 | --color-olive |
 | --color-on-accent | #fffdfa | retained |
@@ -211,16 +211,16 @@ Ratios are calculated from the sRGB hex values using the WCAG relative-luminance
 | Muted #6a5b50 | Background #faf6f0 | 6.05:1 |
 | Muted #6a5b50 | Surface #fffdfa | 6.41:1 |
 | Muted #6a5b50 | Surface muted #f3ebe2 | 5.52:1 |
-| Accent #b04a2a | Background #faf6f0 | 5.05:1 |
-| Accent #b04a2a | Surface #fffdfa | 5.36:1 |
-| Accent #b04a2a | Surface muted #f3ebe2 | 4.61:1 |
+| Accent #a94424 | Background #faf6f0 | 5.51:1 |
+| Accent #a94424 | Surface #fffdfa | 5.84:1 |
+| Accent #a94424 | Surface muted #f3ebe2 | 5.03:1 |
 | Accent strong #7a2e14 | Background #faf6f0 | 8.75:1 |
 | Accent strong #7a2e14 | Surface #fffdfa | 9.28:1 |
 | Accent strong #7a2e14 | Surface muted #f3ebe2 | 7.98:1 |
 | Olive #566345 | Background #faf6f0 | 5.97:1 |
 | Olive #566345 | Surface #fffdfa | 6.33:1 |
 | Olive #566345 | Surface muted #f3ebe2 | 5.45:1 |
-| On-accent #fffdfa | Accent #b04a2a | 5.36:1 |
+| On-accent #fffdfa | Accent #a94424 | 5.84:1 |
 | On-accent #fffdfa | Accent strong #7a2e14 | 9.28:1 |
 | On-accent #fffdfa | Olive #566345 | 6.33:1 |
 
@@ -231,7 +231,7 @@ Ratios are calculated from the sRGB hex values using the WCAG relative-luminance
 | Focus #7a2e14 on background #faf6f0 | 8.75:1 | Focus ring against the page |
 | Focus #7a2e14 on surface #fffdfa | 9.28:1 | Focus ring against cards |
 | Focus #7a2e14 on surface muted #f3ebe2 | 7.98:1 | Focus ring over a hovered nav item |
-| Focus #7a2e14 on accent #b04a2a | 1.73:1 | Not used adjacently; rings sit in the page-background gap created by the offset |
+| Focus #7a2e14 on accent #a94424 | 1.59:1 | Not used adjacently; rings sit in the page-background gap created by the offset |
 | Line #e6dacd on background #faf6f0 | 1.28:1 | Decorative hairline only; never text |
 | Line #e6dacd on surface #fffdfa | 1.35:1 | Decorative hairline only; never text |
 

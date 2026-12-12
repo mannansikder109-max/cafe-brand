@@ -75,7 +75,7 @@
     --color-on-surface: #241c17;      /* primary text */
     --color-on-surface-muted: #6a5b50;/* secondary text, metadata */
     --color-border: #e6dacd;          /* hairlines and dividers */
-    --color-accent: #b04a2a;          /* terracotta: primary accent */
+    --color-accent: #a94424;          /* terracotta: primary accent */
     --color-accent-hover: #7a2e14;    /* hover/pressed accent */
     --color-secondary: #566345;       /* olive: secondary accent */
     --color-on-accent: #fffdfa;       /* text on accent fills */
@@ -173,7 +173,7 @@
       --color-on-surface: light-dark(#241c17, #f4ece3);
       --color-on-surface-muted: light-dark(#6a5b50, #c9b8a8);
       --color-border: light-dark(#e6dacd, #4a3c32);
-      --color-accent: light-dark(#b04a2a, #e28a63);
+      --color-accent: light-dark(#a94424, #e28a63);
       --color-accent-hover: light-dark(#7a2e14, #f0a886);
       --color-secondary: light-dark(#566345, #a8b58e);
       --color-on-accent: light-dark(#fffdfa, #1b130f);
@@ -233,7 +233,7 @@
         oklch(36.80% 0.0258 57.35)   /* #4a3c32 */
       );
       --color-accent: light-dark(
-        oklch(53.79% 0.1412 37.69),  /* #b04a2a */
+        oklch(51.77% 0.1406 37.65),  /* #a94424 */
         oklch(71.75% 0.1204 44.31)   /* #e28a63 */
       );
       --color-accent-hover: light-dark(
