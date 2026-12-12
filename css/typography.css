@@ -104,12 +104,8 @@ a:hover {
   text-decoration-thickness: var(--underline-thick);
 }
 
-/* Visible, consistent keyboard focus on every interactive control. */
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: var(--focus-ring-width) solid var(--focus-ring-color);
-  outline-offset: var(--focus-ring-offset);
-  border-radius: var(--radius-xs);
-}
+/* The global keyboard focus ring lives in css/tokens.css so every focusable
+   control shares one definition, including elements added in later steps. */
 
 ::selection {
   background-color: var(--color-accent);

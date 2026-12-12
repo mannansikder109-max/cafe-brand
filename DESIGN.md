@@ -2,7 +2,23 @@
 
 **Direction:** Expressive warm modernism — editorial typography, a restrained accent colour, tactile café imagery, clean composition, and subtle motion.
 
-**Scope of this document:** design intent and one source of design values. The Step 3 page consumes these tokens; no page-layout decisions beyond the header and hero are defined here.
+**Scope of this document:** design intent and one source of design values. The current static page consumes these tokens across the header, hero, menu, about, hours, and location; Step 6 and later may extend the layout.
+
+## Modern baseline target
+
+**Browser baseline:** Chrome 120+, Edge 120+, Firefox 120+, Safari 17.4+ (desktop and mobile equivalents). The site is a static HTML/CSS document with no JavaScript, build step, or package dependency.
+
+**Progressive enhancement:** CSS layers, custom properties, `clamp()`, `text-wrap`, `@property`, `light-dark()`, and container queries are used only where they improve the baseline; where viewport-height sizing is needed, `dvh` with a `vh` fallback is the policy, but the current page has no `vh` declarations. Where a browser lacks `light-dark()`, `@supports not` plus `@media (prefers-color-scheme: dark)` provides the dark values; where it lacks `oklch()`, sRGB hex values remain. No content is hidden behind a feature query.
+
+**Dark mode strategy:** Automatic, system-preference only. `color-scheme: light dark` is set on `:root`; `light-dark()` supplies paired light/dark values; the fallback media query covers engines without `light-dark()`. There is no JavaScript theme toggle and no stored preference in this retrofit. The two `theme-color` metas match the light canvas (`#faf6f0`) and dark canvas (`#15110e`). Both themes use the same component structure; only token values change. Surfaces are opaque, so `prefers-reduced-transparency` does not require a visual fallback.
+
+**Motion policy:** Motion is limited to short colour, underline, and transform transitions (120-480 ms). `prefers-reduced-motion: reduce` collapses animation and transition durations to 0.01 ms and disables smooth scrolling. `prefers-reduced-transparency: reduce` is respected by keeping surfaces opaque and avoiding backdrop filters. `prefers-reduced-data: reduce` is respected by shipping no autoplay media, no background video, no web fonts, and no decorative image downloads; future imagery must be lazy-loaded and must not gate content. Motion never delays access to content or navigation, and no parallax, scroll-jacking, or infinite decorative loops are permitted.
+
+**Container query policy:** Page-level layout switches use viewport media queries. Component reflow uses `container-type: inline-size` on the component's own container and `@container` queries for its descendants; containers are named only when more than one query container can be in scope. The menu grid is the first inline-size container: the featured card spans two columns with `@container (min-width: 56rem)`, while the original `@media (min-width: 64rem)` rule remains inside `@supports not (container-type: inline-size)`. A one-column menu at narrow widths remains a grid-level viewport rule because an element cannot query its own inline size. Container queries enhance layout; they never hide content or replace semantic order.
+
+**Accessibility target:** The project targets WCAG 2.2 Level AA. This is a target and a design commitment, not a conformance claim; Step 7 must verify it in a browser and assistive technology. Targeted success criteria include 1.3.1 Info and Relationships, 1.4.1 Use of Color, 1.4.3 Contrast (Minimum), 1.4.4 Resize Text, 1.4.10 Reflow, 1.4.11 Non-text Contrast, 1.4.12 Text Spacing, 1.4.13 Content on Hover or Focus, 2.1.1 Keyboard, 2.1.2 No Keyboard Trap, 2.2.2 Pause, Stop, Hide, 2.3.1 Three Flashes or Below Threshold, 2.4.1 Bypass Blocks, 2.4.3 Focus Order, 2.4.6 Headings and Labels, 2.4.7 Focus Visible, 2.4.11 Focus Not Obscured (Minimum), 2.5.7 Dragging Movements, 2.5.8 Target Size (Minimum), 3.2.3 Consistent Navigation, 3.2.4 Consistent Identification, 3.2.6 Consistent Help, 3.3.7 Redundant Entry, 4.1.2 Name, Role, Value, and 4.1.3 Status Messages. Form-specific criteria (3.3.1, 3.3.3, 3.3.4) become applicable in Step 6; no form exists yet.
+
+**Contrast values:** Light ratios are recorded in section 9; dark ratios are recorded in section 9.2. All pairings used by the current components meet at least 4.5:1 for body text, 3:1 for large text and non-text UI boundaries, and 3:1 for the focus indicator against the surrounding page or surface where the offset ring is drawn. Decorative hairlines are exempt and are not used as the sole state indicator.
 
 ## 1. Brand personality
 
@@ -33,6 +49,46 @@ The project contained no existing site files or identifiable brand colours, so t
 | --color-olive | #566345 | oklch(48.00% 0.0488 127.18) | Olive: secondary accent, tags, categories |
 | --color-on-accent | #fffdfa | oklch(99.47% 0.0045 78.30) | Text on accent and olive fills |
 | --color-focus | #7a2e14 | oklch(40.66% 0.1127 38.40) | Focus ring |
+
+### Canonical semantic tokens and legacy aliases
+
+The retrofit keeps every Step 2 token name. Non-overlapping legacy names now point at canonical names; `--color-surface`, `--color-accent`, and `--color-on-accent` are themselves canonical. Values below are light-mode sRGB; dark-mode values are in section 9.2. `--color-surface-raised` and `--color-surface-subtle` are additive.
+
+| Canonical token | Light value | Legacy alias |
+|---|---|---|
+| --color-background | #faf6f0 | --color-bg |
+| --color-surface | #fffdfa | retained |
+| --color-surface-raised | #fffdfa | none (new) |
+| --color-surface-subtle | #f3ebe2 | --color-surface-muted |
+| --color-on-surface | #241c17 | --color-ink |
+| --color-on-surface-muted | #6a5b50 | --color-muted |
+| --color-border | #e6dacd | --color-line |
+| --color-accent | #b04a2a | retained |
+| --color-accent-hover | #7a2e14 | --color-accent-strong |
+| --color-secondary | #566345 | --color-olive |
+| --color-on-accent | #fffdfa | retained |
+| --color-focus-ring | #7a2e14 | --color-focus |
+
+The legacy focus token `--focus-ring-color` now aliases `--color-focus-ring`. `--focus-ring-width` and `--focus-ring-offset` remain available for compatibility, but the shared global ring uses 2px width and 2px offset.
+
+### Dark-mode palette
+
+The dark palette is a derived companion to the approved light palette, not a new brand direction. Each value has an sRGB hex fallback and an `oklch()` upgrade in `css/tokens.css`.
+
+| Canonical token | sRGB hex | oklch | Role |
+|---|---|---|---|
+| --color-background | #15110e | oklch(18.14% 0.0090 59.04) | Dark page canvas |
+| --color-surface | #1e1814 | oklch(21.48% 0.0123 55.64) | Cards, header, fields |
+| --color-surface-raised | #261f1a | oklch(24.57% 0.0143 57.54) | Overlays and raised cards |
+| --color-surface-subtle | #2a211c | oklch(25.65% 0.0167 50.69) | Quiet bands, placeholders |
+| --color-on-surface | #f4ece3 | oklch(94.69% 0.0148 70.89) | Primary text |
+| --color-on-surface-muted | #c9b8a8 | oklch(79.25% 0.0295 65.67) | Secondary text, metadata |
+| --color-border | #4a3c32 | oklch(36.80% 0.0258 57.35) | Hairlines and dividers |
+| --color-accent | #e28a63 | oklch(71.75% 0.1204 44.31) | Terracotta accent |
+| --color-accent-hover | #f0a886 | oklch(79.28% 0.0973 46.15) | Hover/pressed accent |
+| --color-secondary | #a8b58e | oklch(75.26% 0.0558 122.72) | Olive secondary accent |
+| --color-on-accent | #1b130f | oklch(19.55% 0.0155 47.91) | Text on accent fills |
+| --color-focus-ring | #f3b18d | oklch(81.37% 0.0915 49.63) | Keyboard focus ring |
 
 **Usage rules**
 
@@ -134,7 +190,7 @@ A 4px base with a restrained set of steps. Prefer the middle steps; reserve 9–
 
 Breakpoints: 480px, 768px, 1024px, 1280px. Content is capped by --content-max (72rem); wide media may use --content-wide (84rem); prose uses --content-narrow (42rem).
 
-- **Mobile (base, under 480px):** single column; page gutters from --gutter; display type at the low end of its clamp; navigation collapses to a simple menu button with a full-width panel; cards stack with --space-5 gaps; images are full-width within the gutter.
+- **Mobile (base, under 480px):** single column; page gutters from --gutter; display type at the low end of its clamp; the native navigation remains a wrapping link row (no JavaScript toggle); cards stack with --space-5 gaps; images are full-width within the gutter.
 - **Large mobile / small tablet (480–767px):** same single column; increase section spacing; allow two small tags per row; keep body measure under 72 characters.
 - **Tablet (768–1023px):** two-column grids for cards and image/text pairs; navigation may become a horizontal row if it fits; hero may place text beside a 4:5 image; section spacing reaches the middle of --space-section.
 - **Desktop (1024–1279px):** 12-column grid inside --content-max; asymmetric editorial splits (for example 7/5 or 8/4); sticky header allowed; hero display type at the high end of its clamp.
@@ -143,9 +199,9 @@ Breakpoints: 480px, 768px, 1024px, 1280px. Content is capped by --content-max (7
 
 ## 9. Contrast record
 
-Ratios are calculated from the sRGB hex values using the WCAG relative-luminance formula; the oklch values are perceptual representations of the same colours. Ratios are rounded to two decimals and recorded for design review. **This document makes no WCAG conformance claim**; verify colours in context and re-check if any token changes.
+Ratios are calculated from the sRGB hex values using the WCAG relative-luminance formula; the oklch values are perceptual representations of the same colours. Ratios are rounded to two decimals and recorded for design review. **The project targets WCAG 2.2 AA, but this document makes no conformance claim**; verify colours in context and re-check if any token changes.
 
-### Text on backgrounds
+### 9.1 Light-mode text on backgrounds
 
 | Foreground | Background | Ratio |
 |---|---|---|
@@ -168,7 +224,7 @@ Ratios are calculated from the sRGB hex values using the WCAG relative-luminance
 | On-accent #fffdfa | Accent strong #7a2e14 | 9.28:1 |
 | On-accent #fffdfa | Olive #566345 | 6.33:1 |
 
-### Non-text and decorative pairs
+### 9.1 Light-mode non-text and decorative pairs
 
 | Pair | Ratio | Note |
 |---|---|---|
@@ -179,6 +235,46 @@ Ratios are calculated from the sRGB hex values using the WCAG relative-luminance
 | Line #e6dacd on background #faf6f0 | 1.28:1 | Decorative hairline only; never text |
 | Line #e6dacd on surface #fffdfa | 1.35:1 | Decorative hairline only; never text |
 
+### 9.2 Dark-mode contrast record
+
+Ratios use the same WCAG relative-luminance formula and the dark hex values from section 2. The oklch values are perceptual representations of the same colours.
+
+#### Text on backgrounds
+
+| Foreground | Background | Ratio |
+|---|---|---|
+| Ink #f4ece3 | Background #15110e | 16.05:1 |
+| Ink #f4ece3 | Surface #1e1814 | 15.01:1 |
+| Ink #f4ece3 | Surface raised #261f1a | 13.88:1 |
+| Ink #f4ece3 | Surface subtle #2a211c | 13.47:1 |
+| Muted #c9b8a8 | Background #15110e | 9.75:1 |
+| Muted #c9b8a8 | Surface #1e1814 | 9.12:1 |
+| Muted #c9b8a8 | Surface raised #261f1a | 8.43:1 |
+| Muted #c9b8a8 | Surface subtle #2a211c | 8.18:1 |
+| Accent #e28a63 | Background #15110e | 7.20:1 |
+| Accent #e28a63 | Surface #1e1814 | 6.73:1 |
+| Accent #e28a63 | Surface subtle #2a211c | 6.04:1 |
+| Accent hover #f0a886 | Background #15110e | 9.52:1 |
+| Accent hover #f0a886 | Surface #1e1814 | 8.91:1 |
+| Accent hover #f0a886 | Surface subtle #2a211c | 7.99:1 |
+| Olive #a8b58e | Background #15110e | 8.64:1 |
+| Olive #a8b58e | Surface #1e1814 | 8.08:1 |
+| Olive #a8b58e | Surface subtle #2a211c | 7.25:1 |
+| On-accent #1b130f | Accent #e28a63 | 7.02:1 |
+| On-accent #1b130f | Accent hover #f0a886 | 9.29:1 |
+| On-accent #1b130f | Olive #a8b58e | 8.43:1 |
+
+#### Non-text and decorative pairs
+
+| Pair | Ratio | Note |
+|---|---|---|
+| Focus #f3b18d on background #15110e | 10.27:1 | Focus ring against the page |
+| Focus #f3b18d on surface #1e1814 | 9.60:1 | Focus ring against cards |
+| Focus #f3b18d on surface subtle #2a211c | 8.62:1 | Focus ring over a hovered nav item |
+| Focus #f3b18d on accent #e28a63 | 1.43:1 | Not used adjacently; the 2px offset draws the ring on the page/surface |
+| Border #4a3c32 on background #15110e | 1.77:1 | Decorative hairline only; never text |
+| Border #4a3c32 on surface #1e1814 | 1.66:1 | Decorative hairline only; never text |
+
 ## 10. Assumptions and open items
 
 - No existing brand colours, logo, fonts, or imagery were present in the project, so the palette and type stacks above are proposals derived only from the stated direction.
@@ -186,3 +282,9 @@ Ratios are calculated from the sRGB hex values using the WCAG relative-luminance
 - No web fonts, frameworks, or packages were added. Only system font stacks are specified.
 - tokens.css is linked from index.html together with typography.css and site.css. Linking the token file does not change layout by itself; all page styles read their values from it.
 - The contrast table covers every foreground/background combination defined in this brief. Any later token change requires a fresh check.
+
+- The dark palette is a derived companion to the approved light palette; no dark-mode brand assets or photography exist in the project.
+- Safari 17.4, Chrome 120, and Edge 120 are supported through the `light-dark()` fallback even where that function is unavailable; the fallback is a compatibility path, not a second design.
+- No browser or layout engine was available in the Step 5R build environment, so rendered light/dark, focus, reflow, and assistive-technology checks remain for Step 7.
+- The `robots.txt` sitemap line and `sitemap.xml` location contain `[to confirm]` placeholders; they are not production URLs and must be replaced before launch.
+- No hero image exists in the Step 3 markup, so no image preload was added; add one in Step 7 only after a verified hero asset and URL exist.

@@ -43,8 +43,10 @@ video {
   transition: transform var(--duration-fast) var(--ease-standard);
 }
 
+.skip-link:focus,
 .skip-link:focus-visible {
   transform: translateY(0);
+  border-radius: var(--radius-sm);
 }
 
 /* Header ------------------------------------------------------------------ */
@@ -117,6 +119,10 @@ video {
 .nav-list a:hover {
   background-color: var(--color-surface-muted);
   color: var(--color-accent-strong);
+}
+
+.nav-list a:focus-visible {
+  border-radius: var(--radius-sm);
 }
 
 /* Hero -------------------------------------------------------------------- */
@@ -243,6 +249,7 @@ video {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: var(--space-5);
   margin-block-start: var(--space-6);
+  container-type: inline-size;
 }
 
 .menu-card {
@@ -297,10 +304,21 @@ video {
   }
 }
 
-/* The featured card spans two columns only where the grid is wide enough. */
-@media (min-width: 64rem) {
-  .menu-card--featured {
-    grid-column: span 2;
+/* The featured card spans two columns when the grid container is wide enough. */
+@supports (container-type: inline-size) {
+  @container (min-width: 56rem) {
+    .menu-card--featured {
+      grid-column: span 2;
+    }
+  }
+}
+
+/* Original viewport query retained as a fallback for older engines. */
+@supports not (container-type: inline-size) {
+  @media (min-width: 64rem) {
+    .menu-card--featured {
+      grid-column: span 2;
+    }
   }
 }
 
