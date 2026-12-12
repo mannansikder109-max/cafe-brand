@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/site.css">
   </head>
   <body>
+    <div id="page">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -36,6 +37,7 @@
           <p class="hero__lede">[Supporting line — verified café copy pending.]</p>
           <div class="hero__actions">
             <a class="button" href="#menu">View the menu</a>
+            <button class="button button--secondary" type="button" data-booking-open aria-haspopup="dialog" aria-controls="booking">Book a table</button>
           </div>
         </div>
       </section>
@@ -119,5 +121,81 @@
         </div>
       </section>
     </main>
+    </div>
+
+    <dialog class="booking-dialog" id="booking" aria-labelledby="booking-title" aria-describedby="booking-note">
+      <div class="booking-dialog__inner">
+        <div class="booking-dialog__header">
+          <h2 id="booking-title">Book a table</h2>
+          <button class="button button--secondary booking-dialog__close" type="button" data-booking-close aria-label="Close booking form">Close</button>
+        </div>
+
+        <p class="form-note" id="booking-note">This form does not send bookings yet.</p>
+
+        <form class="booking-form" id="booking-form" aria-describedby="booking-note">
+          <p class="form-status" id="booking-status" role="status" aria-live="polite" aria-atomic="true">Fields marked * are required.</p>
+
+          <fieldset class="form-group">
+            <legend>Your details</legend>
+            <div class="form-group__fields">
+              <div class="form-field">
+                <label for="booking-name">Name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="booking-name" name="name" type="text" autocomplete="name" inputmode="text" enterkeyhint="next" required aria-describedby="booking-name-error">
+                <span class="field-error" id="booking-name-error">Enter your name.</span>
+              </div>
+
+              <div class="form-field">
+                <label for="booking-email">Email <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="booking-email" name="email" type="email" autocomplete="email" inputmode="email" enterkeyhint="next" autocapitalize="none" spellcheck="false" required aria-describedby="booking-email-error">
+                <span class="field-error" id="booking-email-error">Enter an email address.</span>
+              </div>
+
+              <div class="form-field">
+                <label for="booking-phone">Phone <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="booking-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" required aria-describedby="booking-phone-error">
+                <span class="field-error" id="booking-phone-error">Enter a phone number.</span>
+              </div>
+
+              <div class="form-field">
+                <label for="booking-organisation">Organisation <span class="field-optional">(optional)</span></label>
+                <input id="booking-organisation" name="organisation" type="text" autocomplete="organization" inputmode="text" enterkeyhint="next">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend>Preferred visit</legend>
+            <div class="form-group__fields">
+              <div class="form-field">
+                <label for="booking-date">Preferred date <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="booking-date" name="date" type="date" autocomplete="off" inputmode="numeric" enterkeyhint="next" required aria-describedby="booking-date-error">
+                <span class="field-error" id="booking-date-error">Choose a date.</span>
+              </div>
+
+              <div class="form-field">
+                <label for="booking-time">Preferred time <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="booking-time" name="time" type="time" autocomplete="off" inputmode="numeric" enterkeyhint="next" required aria-describedby="booking-time-error">
+                <span class="field-error" id="booking-time-error">Choose a time.</span>
+              </div>
+
+              <div class="form-field">
+                <label for="booking-guests">Number of guests <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="booking-guests" name="guests" type="number" autocomplete="off" inputmode="numeric" min="1" step="1" enterkeyhint="next" required aria-describedby="booking-guests-error">
+                <span class="field-error" id="booking-guests-error">Enter the number of guests.</span>
+              </div>
+
+              <div class="form-field">
+                <label for="booking-notes">Anything else? <span class="field-optional">(optional)</span></label>
+                <textarea id="booking-notes" name="notes" rows="3" autocomplete="off" inputmode="text" enterkeyhint="enter"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <button class="button booking-form__submit" type="submit">Request booking</button>
+        </form>
+      </div>
+    </dialog>
+
+    <script src="js/booking.js" defer></script>
   </body>
 </html>

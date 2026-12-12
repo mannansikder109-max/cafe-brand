@@ -13,15 +13,84 @@
 - [x] **Step 4 — Menu section with a bento grid.** Build a semantic menu grid with a wide featured card, verified-data placeholders, and one-column mobile collapse.
 - [x] **Step 5 — About, opening hours, and location.** Build three uniquely labelled sections with placeholder-only facts and an asymmetric desktop / single-column mobile layout.
 - [x] **Step 2–5 retrofit — Modern baseline.** DONE. Bounded additive retrofit of the completed Steps 2–5: layered tokens, automatic light/dark mode, semantic aliases, modern head metadata, global focus ring, container-query menu enhancement, and crawl files. Not Step 6; no form work.
-- [ ] **Step 6 — Responsive behavior.** Verify layout at mobile, tablet, and desktop widths; fix overflow and readability issues.
+- [x] **Step 6 — Booking form (accessible, modern).** DONE. Add a dialog-based front-end booking mockup with native validation, token-only light/dark styling, a visible no-send notice, and a recorded 56rem/64rem pre-check.
 - [ ] **Step 7 — Accessibility.** Check headings, contrast, focus states, alt text, and keyboard navigation.
 - [ ] **Step 8 — Assets and performance.** Optimize images/SVGs/fonts that already exist; avoid adding unverified assets.
 - [ ] **Step 9 — Testing.** Run the project's documented test/build commands and record only verified results.
 - [ ] **Step 10 — Final review.** Re-check all pages, confirm no user content was overwritten, and summarize verified outcomes.
 
+## Step 6 record — Booking form
+
+**Status:** Step 6 DONE.
+
+**Scope guard:** The form is a front-end mockup. No verified booking endpoint, email address, phone number, opening hours, address, price, or booking policy exists in the project. No data is sent, stored, or posted to a third party. The visible notice reads exactly: “This form does not send bookings yet.” No package, framework, build tool, or web font was added.
+
+### Pre-check at 56rem and 64rem
+
+- A browser or layout engine is **not available** in this environment, so an actual resize could not be run. The check below is static width arithmetic, not a rendered screenshot.
+- `56rem` = 896px: gutter 35.84px; section content 824.32px; menu auto-fit yields 3 columns. The menu container is 824.32px, below the `56rem` (896px) container threshold, so the featured card spans one column.
+- `64rem` = 1024px: gutter 40.96px; section content 942.08px; menu auto-fit yields 3 columns. The container is above the threshold, so the featured card spans two columns.
+- Header/nav width is below the available inner width at both sizes in the static calculation; no breakpoint change was made. The existing `56rem` container threshold and `64rem` fallback remain unchanged.
+- Rendered confirmation remains for Step 9 because no browser is available.
+
+### Form behavior before this step
+
+- Exactly as found: no `<form>`, no form endpoint, no submit handler, and no Book/Contact trigger. The hero contained only the `View the menu` link.
+- Because there was no endpoint to preserve, the form is intentionally a front-end mockup. No action URL was invented.
+
+### Implementation
+
+- `index.html`: added a `#page` wrapper for modal `inert`; added a secondary `Book a table` button; added `<dialog id="booking">` with a visible close button; added the exact no-send notice; added the booking form.
+- Fields: name (text, `autocomplete="name"`), email (`type="email"`, `autocomplete="email"`, `inputmode="email"`), phone (`type="tel"`, `autocomplete="tel"`, `inputmode="tel"`), optional organisation (`autocomplete="organization"`), preferred date (`type="date"`), preferred time (`type="time"`), guests (`type="number"`, `inputmode="numeric"`, `min="1"`), and optional notes. All required fields use visible labels, visible required marks, `required`, `enterkeyhint`, and linked error descriptions.
+- `css/site.css`: added token-only dialog, form, field, error, and status styles; added `:user-invalid` error styling and visible field errors; no `:invalid` selector; input borders use `--color-on-surface-muted` for 6.41:1 light / 9.12:1 dark non-text contrast; no component outline override.
+- `js/booking.js`: vanilla JavaScript only. Opens the native dialog with `showModal()`, sets `#page.inert = true`, closes on the close button, removes `inert` on close, and returns focus to the trigger. It also updates the visible `role="status"` summary and `aria-invalid`; it never sends data.
+- Native HTML5 validation runs first because the form has no `novalidate` and no action endpoint. Submit is intercepted only after native validation passes, so the mockup cannot navigate or transmit field values.
+- No shake/slide animation was added. The existing reduced-motion rule remains the guard for all transitions and animations.
+
+### New placeholder or mockup copy
+
+- `This form does not send bookings yet.` — visible dialog notice, also referenced by `aria-describedby`.
+- No new bracketed business-fact placeholders. Existing Step 3–5 placeholders remain unchanged.
+
+### Contrast records for new form states
+
+| Pair | Light | Dark |
+|---|---:|---:|
+| Input text / input surface | 16.50:1 | 15.01:1 |
+| Input border / input surface (non-text) | 6.41:1 | 9.12:1 |
+| Invalid border (`accent-hover`) / input surface (non-text) | 9.28:1 | 8.91:1 |
+| Note text / note surface | 5.52:1 | 8.18:1 |
+| Focus ring / dialog raised surface | 9.28:1 | 8.88:1 |
+| Submit text / submit fill | 5.84:1 | 7.02:1 |
+
+### Tests actually run
+
+| Check | Result |
+|---|---|
+| Static form audit | PASS: 8 explicit labels, 8 labelled fields, 6 required fields, all `aria-describedby` references resolve, no duplicate IDs, no unclosed tags, no `action`, no `novalidate`. |
+| Attribute audit | PASS: `type="email"`, `type="tel"`, `type="date"`, `type="time"` present; `autocomplete` `name`/`email`/`tel`/`organization` present; `inputmode` `email`/`tel`/`numeric` present; `enterkeyhint` present on all 8 fields. |
+| CSS selector audit | PASS: `:user-invalid` used; no bare `:invalid` selector; no component `outline` declaration; all 29 `var()` names in the form block resolve to defined tokens. |
+| JS syntax | PASS: `node --check js/booking.js`. |
+| No data service | PASS: no `fetch`, `XMLHttpRequest`, `sendBeacon`, or external URL in `js/booking.js`; no third-party script or iframe. |
+| Contrast arithmetic | PASS for the six pairs above in light and dark. |
+| HTTP smoke test | PASS: `/`, three CSS files, `js/booking.js`, `robots.txt`, and `sitemap.xml` all return 200 with expected content types. |
+| No packages/build | PASS: no `package.json`, dependency install, or build step added. |
+
+### Browser tests skipped (no browser/layout engine)
+
+- Empty submit → native validation on every required field.
+- Invalid email → `:user-invalid` error state and visible error text.
+- Tab through every field → label announcement and visible global focus ring.
+- Open dialog → background not tabbable with `#page.inert`.
+- Close dialog → focus returns to the `Book a table` trigger.
+- Dark mode → rendered dialog/form readability.
+- Console errors → not checked in a browser; `node --check` only verifies JavaScript syntax.
+
+These are **not reported as passing**. Static checks and width arithmetic cannot substitute for a rendering engine.
+
 ## Step 2–5 retrofit record
 
-**Status:** DONE (Step 5R). Step 6 has not been started.
+**Status:** DONE (Step 5R). Step 6 was completed separately; see the **Step 6 record** above.
 
 **Scope guard:** This retrofit is additive. No approved copy, business fact, menu item, price, heading, landmark, or content order was changed. No framework, package, build tool, JavaScript, image, font, or SVG was added.
 
@@ -103,7 +172,7 @@
 | Hero image preload | Deferred to Step 7. No hero image element, URL, or asset exists in Step 3. |
 | `vh` to `dvh` replacement in hero/header sizing | Not applicable. Static scan found zero `vh` declarations in the project. |
 | Mobile nav refactor to `<dialog>`/popover | Not applicable. Navigation is native non-JS HTML and CSS already. |
-| Form-specific WCAG criteria (3.3.1, 3.3.3, 3.3.4) | Deferred to Step 6. No form exists and Step 5R must not start Step 6. |
+| Form-specific WCAG criteria (3.3.1, 3.3.3, 3.3.4) | Deferred to Step 6 at the time. Completed in Step 6; see the Step 6 record. |
 | Rendered browser checks (light/dark, tab, focus, console, 320/1440 reflow, container reflow) | Deferred to Step 7/9. No browser or layout engine is available in this environment; only static audits and an HTTP smoke test were run. |
 | Production sitemap URL | Deferred until a real origin is supplied. Both crawl files use the required `[to confirm]` placeholder. |
 | Manual theme toggle / stored preference | Not implemented. The approved strategy is automatic system preference only; no JavaScript was added. |
@@ -120,11 +189,11 @@ No new business-fact placeholders were added. All Step 2–5 placeholders remain
 
 | Check | Result |
 |---|---|
-| File inventory | 9 project files: `AGENTS.md`, `PLAN.md`, `DESIGN.md`, `index.html`, three CSS files, `robots.txt`, `sitemap.xml`. No JS or SVG files. |
+| File inventory (at Step 5R) | 9 project files: `AGENTS.md`, `PLAN.md`, `DESIGN.md`, `index.html`, three CSS files, `robots.txt`, `sitemap.xml`. No JS or SVG files at that time; Step 6 adds js/booking.js. |
 | CSS brace/paren balance (static) | tokens.css 21/21 braces and 76/76 parens; typography.css 18/18 and 41/41; site.css 58/58 and 148/148. |
 | Token definitions vs `var()` uses | 75 definitions, 58 distinct uses, **0 missing** (excluding the intentional `--header-height` fallback). All 66 pre-existing token names present. All 9 required semantic tokens present. |
 | Required feature checks | PASS: `@layer` at top; `color-scheme: light dark`; `light-dark()` support block; `@supports not` fallback; dark media query; `oklch()` upgrade; `@property` duration/radius; global focus ring; `scroll-padding-top`; menu `container-type`; `@container`; container fallback. |
-| HTML structure | PASS: `lang="en"`; two theme-color metas; skip link is the first focusable element; `<main id="main">` exists; no unclosed tags detected; all in-page anchors resolve; no form or script. |
+| HTML structure (at Step 5R) | PASS: `lang="en"`; two theme-color metas; skip link is the first focusable element; `<main id="main">` exists; no unclosed tags detected; all in-page anchors resolve; no form or script at that time. |
 | Crawl files | PASS: `robots.txt` has `User-agent: *`, `Allow: /`, and the placeholder sitemap line; `sitemap.xml` parses as XML and contains one `<loc>` entry. |
 | `vh` / JS / SVG scan | `vh` occurrences: none. JS files: none. SVG files: none. |
 | Light/dark contrast (sRGB hex from `light-dark()`) | 12 light/dark pairs parsed; 21 component-pair checks all pass in both themes: body/UI text at least 4.5:1, focus ring at least 3:1, accent fills with on-accent text at least 4.5:1. Lowest tested text ratio: light accent on surface-subtle 5.03:1. Lowest tested focus ratio: light focus on surface-subtle 7.98:1. |
@@ -147,8 +216,8 @@ These are reported as **not run**, not as passing. Static checks cannot substitu
 
 - `light-dark()` is used as progressive enhancement; Chrome/Edge 120 and Safari 17.4 may take the fallback while later versions take `light-dark()`.
 - The dark palette is a derived companion to the approved light palette. No dark brand assets exist.
-- `--color-surface-raised` intentionally matches `--color-surface` in light mode and is slightly lighter in dark mode; no current component uses it yet.
-- The container threshold `56rem` is an approximation of the old `64rem` viewport breakpoint at the capped content width. Step 6 should confirm it visually and adjust only if needed.
+- `--color-surface-raised` intentionally matches `--color-surface` in light mode and is slightly lighter in dark mode; Step 6 now uses it for the booking dialog.
+- The container threshold `56rem` is an approximation of the old `64rem` viewport breakpoint at the capped content width. Step 6 recorded a static pre-check; rendered confirmation remains for Step 9 because no browser is available.
 - `--header-height` is not defined; the 5rem fallback is intentional because the header is not sticky and its height varies with wrapping.
 - No production origin was supplied, so no URL was fabricated in `robots.txt` or `sitemap.xml`.
 

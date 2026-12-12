@@ -183,8 +183,12 @@ video {
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 600;
+  line-height: var(--leading-small);
   letter-spacing: var(--tracking-ui);
+  text-align: center;
   text-decoration: none;
+  appearance: none;
+  cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-standard),
     transform var(--duration-fast) var(--ease-standard);
@@ -197,6 +201,18 @@ video {
 
 .button:active {
   transform: translateY(var(--press-shift));
+}
+
+.button--secondary {
+  border-color: var(--color-on-surface-muted);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+.button--secondary:hover {
+  border-color: var(--color-on-surface-muted);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-on-surface);
 }
 
 .button:focus-visible {
@@ -384,4 +400,185 @@ video {
   font-family: var(--font-display);
   font-size: var(--text-2xl);
   line-height: var(--leading-snug);
+}
+
+
+/* Booking dialog and form ------------------------------------------------ */
+
+body:has(.booking-dialog[open]) {
+  overflow: hidden;
+}
+
+.booking-dialog::backdrop {
+  background-color: var(--color-on-surface);
+  opacity: 0.55;
+}
+
+@media (prefers-color-scheme: dark) {
+  .booking-dialog::backdrop {
+    background-color: var(--color-on-accent);
+    opacity: 0.65;
+  }
+}
+
+.booking-dialog {
+  position: fixed;
+  inset: 0;
+  width: calc(100% - var(--space-6));
+  max-width: 34rem;
+  max-height: 90vh;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-raised);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  line-height: var(--leading-body);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.booking-dialog__inner {
+  padding: var(--space-5);
+}
+
+.booking-dialog__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-end: var(--space-4);
+}
+
+.booking-dialog__header h2 {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin: 0;
+  font-size: var(--text-2xl);
+}
+
+.booking-dialog__close {
+  flex: 0 0 auto;
+  padding-inline: var(--space-3);
+}
+
+.form-note,
+.form-status {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  line-height: var(--leading-small);
+}
+
+.form-note {
+  border-inline-start: var(--border-width) solid var(--color-accent);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-on-surface-muted);
+}
+
+.form-status {
+  border: var(--border-width) solid var(--color-border);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-on-surface);
+  font-weight: 600;
+}
+
+.booking-form {
+  display: grid;
+  gap: var(--space-5);
+  margin-block-start: var(--space-4);
+}
+
+.form-group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-group legend {
+  margin-block-end: var(--space-3);
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-display);
+}
+
+.form-group__fields {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.form-field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.form-field label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: var(--leading-small);
+}
+
+.field-optional {
+  color: var(--color-on-surface-muted);
+  font-weight: 400;
+}
+
+.required-mark {
+  font-weight: 700;
+}
+
+.booking-form input,
+.booking-form textarea {
+  width: 100%;
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-on-surface-muted);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font: inherit;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  caret-color: var(--color-accent);
+  accent-color: var(--color-accent);
+}
+
+.booking-form textarea {
+  min-height: var(--space-9);
+  resize: vertical;
+}
+
+.booking-form input:user-invalid,
+.booking-form textarea:user-invalid {
+  border-width: calc(var(--border-width) * 2);
+  border-color: var(--color-accent-hover);
+}
+
+.booking-form input:focus-visible,
+.booking-form textarea:focus-visible {
+  border-radius: var(--radius-sm);
+}
+
+.field-error {
+  display: none;
+  color: var(--color-on-surface);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: var(--leading-small);
+}
+
+.form-field:has(:user-invalid) .field-error {
+  display: block;
+}
+
+.booking-form__submit {
+  width: 100%;
 }
