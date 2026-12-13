@@ -16,7 +16,7 @@
 
 **Container query policy:** Page-level layout switches use viewport media queries. Component reflow uses `container-type: inline-size` on the component's own container and `@container` queries for its descendants; containers are named only when more than one query container can be in scope. The menu grid is the first inline-size container: the featured card spans two columns with `@container (min-width: 56rem)`, while the original `@media (min-width: 64rem)` rule remains inside `@supports not (container-type: inline-size)`. A one-column menu at narrow widths remains a grid-level viewport rule because an element cannot query its own inline size. Container queries enhance layout; they never hide content or replace semantic order.
 
-**Accessibility target:** The project targets WCAG 2.2 Level AA. This is a target and a design commitment, not a conformance claim; Step 7 must verify it in a browser and assistive technology. Targeted success criteria include 1.3.1 Info and Relationships, 1.4.1 Use of Color, 1.4.3 Contrast (Minimum), 1.4.4 Resize Text, 1.4.10 Reflow, 1.4.11 Non-text Contrast, 1.4.12 Text Spacing, 1.4.13 Content on Hover or Focus, 2.1.1 Keyboard, 2.1.2 No Keyboard Trap, 2.2.2 Pause, Stop, Hide, 2.3.1 Three Flashes or Below Threshold, 2.4.1 Bypass Blocks, 2.4.3 Focus Order, 2.4.6 Headings and Labels, 2.4.7 Focus Visible, 2.4.11 Focus Not Obscured (Minimum), 2.5.7 Dragging Movements, 2.5.8 Target Size (Minimum), 3.2.3 Consistent Navigation, 3.2.4 Consistent Identification, 3.2.6 Consistent Help, 3.3.7 Redundant Entry, 4.1.2 Name, Role, Value, and 4.1.3 Status Messages. Form-specific criteria (3.3.1, 3.3.3, 3.3.4) become applicable in Step 6; no form exists yet.
+**Accessibility target:** The project targets WCAG 2.2 Level AA. This is a target and a design commitment, not a conformance claim; Step 9 records the static audit, while browser and assistive-technology confirmation remains pending. Targeted success criteria include 1.3.1 Info and Relationships, 1.4.1 Use of Color, 1.4.3 Contrast (Minimum), 1.4.4 Resize Text, 1.4.10 Reflow, 1.4.11 Non-text Contrast, 1.4.12 Text Spacing, 1.4.13 Content on Hover or Focus, 2.1.1 Keyboard, 2.1.2 No Keyboard Trap, 2.2.2 Pause, Stop, Hide, 2.3.1 Three Flashes or Below Threshold, 2.4.1 Bypass Blocks, 2.4.3 Focus Order, 2.4.6 Headings and Labels, 2.4.7 Focus Visible, 2.4.11 Focus Not Obscured (Minimum), 2.5.7 Dragging Movements, 2.5.8 Target Size (Minimum), 3.2.3 Consistent Navigation, 3.2.4 Consistent Identification, 3.2.6 Consistent Help, 3.3.7 Redundant Entry, 4.1.2 Name, Role, Value, and 4.1.3 Status Messages. Form-specific criteria (3.3.1, 3.3.3, 3.3.4) apply to the Step 6 booking mockup; static checks are recorded in Step 9.
 
 **Contrast values:** Light ratios are recorded in section 9; dark ratios are recorded in section 9.2. All pairings used by the current components meet at least 4.5:1 for body text, 3:1 for large text and non-text UI boundaries, and 3:1 for the focus indicator against the surrounding page or surface where the offset ring is drawn. Decorative hairlines are exempt and are not used as the sole state indicator.
 
@@ -277,13 +277,60 @@ Ratios use the same WCAG relative-luminance formula and the dark hex values from
 
 ## Contrast safety margins
 
-The tightest text pairing in the current palette is **`--color-accent` on `--color-surface-subtle` (light mode) at 5.03:1**. The internal floor is **5:1**, leaving a margin of **0.03** above the floor — **tight**. Any change to `--color-accent` or `--color-surface-subtle` must re-verify this pair before the change is accepted.
+The tightest pairing in the current palette is **`--color-accent` on `--color-surface-subtle` (light mode) at 5.03:1**. The internal floor is **5:1**, leaving a margin of **0.03** above the floor — **tight**. Any change to `--color-accent` or `--color-surface-subtle` must re-verify this pair before the change is accepted.
 
 ## Focus ring contract
 
-- The global focus ring uses **`outline-offset: 2px`**.
+- The global focus ring uses **2px width** and **`outline-offset: 2px`** (`--focus-ring-width` and `--focus-ring-offset`).
+- No component overrides the global ring; component rules may only refine the radius.
 - The ring is tested against the surrounding surface (**7.98:1** for `--color-focus-ring` on `--color-surface-subtle`), not against the element's own background.
 - If `outline-offset` is changed to **0**, the focus-vs-accent contrast (**1.59:1**) becomes relevant and would fail WCAG 1.4.11 Non-text Contrast.
+
+## Final contrast (Step 9)
+
+Static measurements from the current sRGB token values using the WCAG relative-luminance formula, rounded to two decimals. Both light and dark modes are listed. No browser or rendered verification was available.
+
+### Current text pairs
+
+| Use | Foreground / background | Light | Dark |
+|---|---|---:|---:|
+| Body copy, hero h1, section copy | `--color-on-surface` / `--color-background` | 15.56:1 | 16.05:1 |
+| Hero eyebrow and accent text on the page | `--color-accent` / `--color-background` | 5.51:1 | 7.20:1 |
+| Hero lede and section lede | `--color-muted` / `--color-background` | 6.05:1 | 9.75:1 |
+| Header brand/nav, footer brand, menu title, secondary button text, hours value, input text | `--color-on-surface` / `--color-surface` | 16.50:1 | 15.01:1 |
+| Brand status, menu notes, footer note | `--color-muted` / `--color-surface` | 6.41:1 | 9.12:1 |
+| Nav hover | `--color-accent-strong` / `--color-surface-subtle` | 7.98:1 | 7.99:1 |
+| Brand hover and menu price | `--color-accent-strong` / `--color-surface` | 9.28:1 | 8.91:1 |
+| Primary button | `--color-on-accent` / `--color-accent` | 5.84:1 | 7.02:1 |
+| Primary button hover | `--color-on-accent` / `--color-accent-strong` | 9.28:1 | 9.29:1 |
+| Secondary button hover, featured title, form status | `--color-on-surface` / `--color-surface-subtle` | 14.19:1 | 13.47:1 |
+| Featured price | `--color-accent-strong` / `--color-surface-subtle` | 7.98:1 | 7.99:1 |
+| Featured note, placeholder text, form note | `--color-muted` / `--color-surface-subtle` | 5.52:1 | 8.18:1 |
+| Dialog title, labels, field error | `--color-on-surface` / `--color-surface-raised` | 16.50:1 | 13.88:1 |
+| Dialog optional label | `--color-muted` / `--color-surface-raised` | 6.41:1 | 8.43:1 |
+| Selection | `--color-on-accent` / `--color-accent` | 5.84:1 | 7.02:1 |
+
+All current text pairs exceed 4.5:1; all large text exceeds 3:1. The tightest measured text pair is 5.51:1 (light), and the palette's tightest pairing overall remains the 5.03:1 accent-on-subtle border pair below.
+
+### Current non-text and focus pairs
+
+| Use | Pair | Light | Dark |
+|---|---|---:|---:|
+| Focus ring against page | `--color-focus-ring` / `--color-background` | 8.75:1 | 10.27:1 |
+| Focus ring against header/card surface | `--color-focus-ring` / `--color-surface` | 9.28:1 | 9.60:1 |
+| Focus ring against dialog surface | `--color-focus-ring` / `--color-surface-raised` | 9.28:1 | 8.88:1 |
+| Focus ring against hovered nav/featured surface | `--color-focus-ring` / `--color-surface-subtle` | 7.98:1 | 8.62:1 |
+| Input and secondary-button boundary | `--color-on-surface-muted` / `--color-surface` | 6.41:1 | 9.12:1 |
+| Invalid input boundary | `--color-accent-strong` / `--color-surface` | 9.28:1 | 8.91:1 |
+| Featured card border | `--color-accent` / `--color-surface-subtle` | 5.03:1 | 6.04:1 |
+| Focus ring vs accent fill (not adjacent; 2px offset gap) | `--color-focus-ring` / `--color-accent` | 1.59:1 | 1.43:1 |
+| Decorative hairline on page | `--color-line` / `--color-background` | 1.28:1 | 1.77:1 |
+| Decorative hairline on surface | `--color-line` / `--color-surface` | 1.35:1 | 1.66:1 |
+| Decorative hairline on subtle surface | `--color-line` / `--color-surface-subtle` | 1.16:1 | 1.49:1 |
+
+The focus ring is 2 CSS px thick with a 2px offset; its minimum adjacent contrast is 7.98:1 light and 8.62:1 dark. Control boundaries that identify inputs and secondary buttons are 6.41:1 or better. Decorative hairlines are not UI boundaries, are never the sole indicator of state, and are exempt from the 3:1 non-text requirement.
+
+WCAG numbering note: 2.4.11 is **Focus Not Obscured (Minimum)** and 2.4.12 is **Focus Not Obscured (Enhanced, AAA)**; **Focus Appearance** is 2.4.13 (AAA). The focus-appearance check is recorded here as a quality target, not as an AA conformance claim.
 
 ## 10. Assumptions and open items
 
@@ -295,6 +342,6 @@ The tightest text pairing in the current palette is **`--color-accent` on `--col
 
 - The dark palette is a derived companion to the approved light palette; no dark-mode brand assets or photography exist in the project.
 - Safari 17.4, Chrome 120, and Edge 120 are supported through the `light-dark()` fallback even where that function is unavailable; the fallback is a compatibility path, not a second design.
-- No browser or layout engine was available in the Step 5R build environment, so rendered light/dark, focus, reflow, and assistive-technology checks remain for Step 7.
-- The `robots.txt` sitemap line and `sitemap.xml` location contain `[to confirm]` placeholders; they are not production URLs and must be replaced before launch.
-- No hero image exists in the Step 3 markup, so no image preload was added; add one in Step 7 only after a verified hero asset and URL exist.
+- No browser or layout engine was available in the Step 9 environment, so rendered light/dark, focus, reflow, keyboard, and assistive-technology checks remain pending.
+- The `sitemap.xml` location contains a `[to confirm]` placeholder, and `robots.txt` uses the site-relative placeholder `/sitemap.xml`; both must become absolute production URLs before launch.
+- No hero image exists in the Step 3 markup, so no image preload was added; add one only after a verified hero asset and URL exist.

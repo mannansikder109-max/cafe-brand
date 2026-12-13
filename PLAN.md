@@ -16,7 +16,7 @@
 - [x] **Step 6 — Booking form (accessible, modern).** DONE. Add a dialog-based front-end booking mockup with native validation, token-only light/dark styling, a visible no-send notice, and a recorded 56rem/64rem pre-check.
 - [x] **Step 7 — Logo, SVG assets, and images (modern).** DONE. Reuse the existing text wordmark and label it temporary; no SVG, raster, or font asset exists, so asset cleanup, responsive variants, and LCP preload are recorded as not applicable or deferred.
 - [x] **Step 8 — Motion and interaction (modern).** DONE. Add guarded CSS-only hover/focus animation, a dialog entrance/exit with @starting-style and allow-discrete, and global reduced-motion, reduced-transparency, contrast, and reduced-data guards. No JavaScript reveal or parallax.
-- [ ] **Step 9 — Testing.** Run the project's documented test/build commands and record only verified results.
+- [x] **Step 9 — Accessibility, metadata, and social sharing (modern).** DONE. Static WCAG 2.2 checks, one-h1/heading order, landmarks and footer, accessible names, 2.4.11/2.4.12 focus checks, 2.5.8 target sizes, final light/dark contrast table, title/description/OG/Twitter/canonical/theme-color metadata, robots/sitemap audit. No rendered or automated browser test was possible.
 - [ ] **Step 10 — Final review.** Re-check all pages, confirm no user content was overwritten, and summarize verified outcomes.
 
 ## Step 6 record — Booking form
@@ -31,7 +31,7 @@
 - `56rem` = 896px: gutter 35.84px; section content 824.32px; menu auto-fit yields 3 columns. The menu container is 824.32px, below the `56rem` (896px) container threshold, so the featured card spans one column.
 - `64rem` = 1024px: gutter 40.96px; section content 942.08px; menu auto-fit yields 3 columns. The container is above the threshold, so the featured card spans two columns.
 - Header/nav width is below the available inner width at both sizes in the static calculation; no breakpoint change was made. The existing `56rem` container threshold and `64rem` fallback remain unchanged.
-- Rendered confirmation remains for Step 9 because no browser is available.
+- Rendered confirmation remains pending for Step 10 because no browser is available.
 
 ### Form behavior before this step
 
@@ -191,6 +191,98 @@ These are **not reported as passing**. There is no hero or below-fold image to l
 
 These are reported as **not run**, not passing. No browser is available in this environment, so none of the OS/DevTools preference emulations could be performed.
 
+## Step 9 record — Accessibility, metadata, and social sharing
+
+**Status:** Step 9 DONE.
+
+**Scope guard:** No business fact, production URL, phone number, address, opening hours, image, or JSON-LD value was invented. No package, framework, build tool, web font, or external asset was added. The metadata placeholders are explicitly recorded below. This is a static audit, not a WCAG conformance claim.
+
+### Markup and landmarks
+
+| Check | Result |
+|---|---|
+| Exactly one h1 | PASS: one h1 ([Headline]). The final headline remains a content placeholder. |
+| Heading order | PASS: h1, then h2 Menu, five h3 menu cards, h2 About, h2 Hours, h2 Location, and dialog h2 Book a table. No skipped levels. |
+| Landmarks | PASS: one header (banner), one nav with aria-label Primary navigation, one main id main, and one new footer (contentinfo). The footer sits inside page, so it becomes inert with the rest of the page while the modal is open. |
+| Section labels | PASS: all five visible sections have aria-labelledby; the dialog has aria-labelledby booking-title and aria-describedby booking-note. |
+| IDs and fragments | PASS: 31 IDs, no duplicates; all aria-labelledby, aria-describedby, aria-controls, and fragment href targets resolve. |
+| Tabindex / JSON-LD / external code | PASS: no tabindex; zero JSON-LD scripts; zero external scripts or iframes. |
+
+### Accessible names and controls
+
+| Check | Result |
+|---|---|
+| Links | PASS: 7 links; all have visible text. Skip to content, Bloom Cafe (temporary), Menu, About, Hours, Visit, and View the menu are meaningful out of context. |
+| Buttons | PASS: 3 buttons with names Book a table, Close booking form (explicit aria-label), and Request booking. No icon-only buttons exist. |
+| Fields | PASS: 8 fields, 8 explicit label-for associations; every field has a label; all aria-describedby error references resolve. |
+| Non-interactive images | PASS: both role=img placeholders have aria-label (Café image placeholder, Map placeholder). |
+| Keyboard wiring | Static PASS: the booking trigger has a click listener, both close controls use data-booking-close, the native form submit listener runs after HTML validation, and the close event returns focus to the trigger. No positive tabindex exists. |
+
+### Focus and target size
+
+| Criterion / check | Result |
+|---|---|
+| Focus appearance (2.4.13 AAA; the focus-appearance check requested for this step) | PASS static: global ring is 2 CSS px wide with 2px offset. No component overrides outline. Ring contrast is 7.98–9.28:1 light and 8.62–10.27:1 dark. |
+| 2.4.11 Focus Not Obscured (Minimum) | PASS static: the header is not sticky or fixed. The only fixed element is the native modal dialog, which renders in the top layer; the page behind it is inert. scroll-padding-top remains 5rem via the header-height fallback for anchor scrolling. |
+| 2.4.12 Focus Not Obscured (Enhanced, AAA) | PASS static for the same reason; no author-created sticky header or overlay covers focused content. |
+| 2.5.8 Target Size (Minimum) | PASS static: tap-target is 2.75rem = 44px at the default 16px root. Skip link, brand, nav links, and buttons have explicit 44×44 minimums. Inputs are 100% wide with a 44px minimum height; the textarea is 100% wide and 96px high. There are no inline prose links, so no 24px inline exception is being relied on. Primary actions are at least 44×44. |
+
+WCAG numbering note: official WCAG 2.2 assigns Focus Not Obscured (Minimum) to 2.4.11, Focus Not Obscured (Enhanced) to 2.4.12, and Focus Appearance to 2.4.13. The project checks focus appearance as a quality target, not as an AA conformance claim.
+
+### Contrast
+
+The complete measured light/dark table is in DESIGN.md under Final contrast (Step 9). Summary:
+
+- All current text pairs exceed 4.5:1; the tightest current text pair is 5.51:1 light (accent on the page background). The palette's tightest pair is the 5.03:1 accent-on-subtle border, above both the text and 3:1 UI thresholds.
+- Input and secondary-button boundaries are 6.41:1 light / 9.12:1 dark; invalid input boundaries are 9.28:1 / 8.91:1.
+- Focus ring minimums are 7.98:1 light and 8.62:1 dark.
+- Decorative hairlines are 1.16–1.77:1. They are not UI component boundaries, are never the sole indicator of state, and are exempt from the 3:1 non-text requirement.
+
+### Metadata and crawl files
+
+| Item | Result |
+|---|---|
+| html lang | PASS: en. |
+| Title | Bloom Cafe — Website in progress; 32 characters (60 or fewer). A truthful progress title, not final marketing copy. |
+| Description | 139 characters (120–160); truthful placeholder-status copy based on the current page. |
+| Canonical | link rel=canonical href=[to confirm]; production URL is not verified. |
+| Open Graph | og:title, og:description, og:type=website, og:image=[to confirm], and og:url=[to confirm] are present. No 1200×630 image exists, so no image URL or dimensions were invented. |
+| Twitter | twitter:card=summary_large_image present. |
+| Theme colour | PASS: light #faf6f0, dark #15110e. |
+| JSON-LD | Skipped intentionally. CafeOrCoffeeShop requires name, address, openingHours, and telephone; only name is verified. Address remains [Address to be provided], hours remain [Opening hours], and no business telephone exists. |
+| Sitemap | sitemap.xml parses as XML; one public page exists (index.html) and one loc entry is present. The location is [to confirm] because no production origin exists. |
+| Robots | robots.txt contains Allow: / and references Sitemap: /sitemap.xml as a site-relative placeholder; it must become an absolute production URL before launch. |
+
+### Automated and manual browser checks
+
+- axe / pa11y: not available. npx --no-install with npm offline mode returned ENOTCACHED for both packages; no browser binary is installed. No network fetch or install was attempted.
+- Manual keyboard pass: not run; no browser/layout engine is available. Static order is: Skip to content, Bloom Cafe, Menu, About, Hours, Visit, View the menu, Book a table. With the dialog open, the inert page is removed from the tab order and native modal focus begins inside the dialog: Close booking form, Name, Email, Phone, Organisation, Preferred date, Preferred time, Guests, Notes, Request booking. Shift+Tab reverses that order. Native links use Enter; native buttons use Enter/Space; the form uses normal submit. Escape/close handling and focus return are wired but were not rendered.
+- Sticky points: none. The header is static; the only fixed element is the modal dialog. No rendered test was possible.
+
+### Tests actually run
+
+| Check | Result |
+|---|---|
+| HTML parser | PASS: tags balanced; one h1; heading order has no skips; header/nav/main/footer each appear once. |
+| IDs and ARIA | PASS: 31 unique IDs; all required ARIA and fragment references resolve. |
+| Names and labels | PASS: 7 links, 3 buttons, and 8 fields have accessible names; 8 explicit labels; no icon-only button. |
+| Metadata lengths | PASS: title 32; description 139. |
+| XML | PASS: sitemap.xml parses; one loc. |
+| CSS structure | PASS: brace depth 0 in all three files; only the global focus outline rule exists; one fixed rule (dialog). |
+| JavaScript syntax | PASS: node --check js/booking.js. |
+| HTTP smoke test | PASS: /, three CSS files, js/booking.js, robots.txt, and sitemap.xml return 200 with expected content types. |
+| git diff --check | PASS. |
+
+### Pending for Step 10 or launch
+
+- Production origin for canonical, og:url, sitemap.xml loc, and the absolute robots Sitemap URL.
+- A verified 1200×630 Open Graph image and its URL.
+- Final title, description, and OG/Twitter copy after business content is verified; current copy is intentionally a progress statement.
+- Final h1, hero lede, menu items, prices, about copy, hours, address, map, and footer copy; these remain placeholders and are not reported as final content.
+- CafeOrCoffeeShop JSON-LD only after name, address, openingHours, and telephone are all verified.
+- Rendered/browser checks: axe or pa11y, light/dark rendering, 320/1440 reflow, keyboard Tab/Shift+Tab, Enter/Space, dialog focus trap and return, and assistive-technology announcement.
+- Rendered confirmation of 2.4.11, 2.4.12, and 2.5.8 at actual font sizes and zoom levels.
+
 ## Step 2–5 retrofit record
 
 **Status:** DONE (Step 5R). Steps 6–7 were completed separately; see the **Step 6 record** and **Step 7 record** above.
@@ -276,7 +368,7 @@ These are reported as **not run**, not passing. No browser is available in this 
 | `vh` to `dvh` replacement in hero/header sizing | Not applicable. Static scan found zero `vh` declarations in the project. |
 | Mobile nav refactor to `<dialog>`/popover | Not applicable. Navigation is native non-JS HTML and CSS already. |
 | Form-specific WCAG criteria (3.3.1, 3.3.3, 3.3.4) | Deferred to Step 6 at the time. Completed in Step 6; see the Step 6 record. |
-| Rendered browser checks (light/dark, tab, focus, console, 320/1440 reflow, container reflow) | Deferred to Step 9. No browser or layout engine is available in this environment; Step 7 performed static asset checks only. |
+| Rendered browser checks (light/dark, tab, focus, console, 320/1440 reflow, container reflow) | Deferred to Step 10. No browser or layout engine is available in this environment; Step 9 performed static accessibility checks only. |
 | Production sitemap URL | Deferred until a real origin is supplied. Both crawl files use the required `[to confirm]` placeholder. |
 | Manual theme toggle / stored preference | Not implemented. The approved strategy is automatic system preference only; no JavaScript was added. |
 | `prefers-reduced-transparency` / `prefers-reduced-data` runtime branches | No code branch needed yet: all surfaces are opaque, and no images, video, web fonts, or autoplay media exist. The policy is documented for future assets. |
@@ -320,7 +412,7 @@ These are reported as **not run**, not as passing. Static checks cannot substitu
 - `light-dark()` is used as progressive enhancement; Chrome/Edge 120 and Safari 17.4 may take the fallback while later versions take `light-dark()`.
 - The dark palette is a derived companion to the approved light palette. No dark brand assets exist.
 - `--color-surface-raised` intentionally matches `--color-surface` in light mode and is slightly lighter in dark mode; Step 6 now uses it for the booking dialog.
-- The container threshold `56rem` is an approximation of the old `64rem` viewport breakpoint at the capped content width. Step 6 recorded a static pre-check; rendered confirmation remains for Step 9 because no browser is available.
+- The container threshold `56rem` is an approximation of the old `64rem` viewport breakpoint at the capped content width. Step 6 recorded a static pre-check; rendered confirmation remains pending for Step 10 because no browser is available.
 - `--header-height` is not defined; the 5rem fallback is intentional because the header is not sticky and its height varies with wrapping.
 - No production origin was supplied, so no URL was fabricated in `robots.txt` or `sitemap.xml`.
 

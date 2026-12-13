@@ -1,5 +1,6 @@
-# Production origin is not known yet; replace the placeholder before launch.
+# Production origin is not known yet; replace the relative sitemap path
+# with an absolute production URL before launch.
 User-agent: *
 Allow: /
 
-Sitemap: [to confirm]
+Sitemap: /sitemap.xml
