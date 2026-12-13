@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bloom Cafe — Website in progress</title>
-    <meta name="description" content="Bloom Cafe's website is in progress. Menu items, prices, opening hours, address, and booking details are placeholders pending verification.">
+    <title>Bloom Café — Sip the moment</title>
+    <meta name="description" content="Bloom Café is a neighborhood coffee shop in Dubai serving signature lattes, cold brew, matcha, and bright all-day plates.">
     <!-- Production URL and 1200x630 social image are pending verification. -->
     <link rel="canonical" href="[to confirm]">
-    <meta property="og:title" content="Bloom Cafe — Website in progress">
-    <meta property="og:description" content="Bloom Cafe's website is in progress. Menu items, prices, opening hours, address, and booking details are placeholders pending verification.">
+    <meta property="og:title" content="Bloom Café — Sip the moment">
+    <meta property="og:description" content="Bloom Café is a neighborhood coffee shop in Dubai serving signature lattes, cold brew, matcha, and bright all-day plates.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="[to confirm]">
     <meta property="og:url" content="[to confirm]">
@@ -26,8 +26,28 @@
 
     <header class="site-header">
       <div class="site-header__inner">
-        <!-- Temporary text wordmark: no logo asset exists in the project. -->
-        <a class="brand" href="#main">Bloom Cafe<span class="brand__status">(temporary)</span></a>
+        <!-- Temporary inline logo: coffee cup and flower, drawn with currentColor. -->
+        <a class="brand" href="#main">
+          <svg class="brand__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 32h28v9.5A11.5 11.5 0 0 1 31.5 53h-3A11.5 11.5 0 0 1 15 41.5V32Z"/>
+              <path d="M43 35h3a6.5 6.5 0 0 1 0 13h-3"/>
+              <path d="M11 57h37"/>
+              <path d="M23 28c-3.2-3.2 3.2-5.8 0-9"/>
+              <path d="M31 28c-3.2-3.2 3.2-5.8 0-9"/>
+              <path d="M47 23c-1.2 2.8-1.4 6.4-0.8 11.8"/>
+            </g>
+            <g fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+              <ellipse cx="49" cy="8.5" rx="2.5" ry="3.4"/>
+              <ellipse cx="55" cy="11.2" rx="2.5" ry="3.4" transform="rotate(72 55 11.2)"/>
+              <ellipse cx="52.8" cy="18" rx="2.5" ry="3.4" transform="rotate(144 52.8 18)"/>
+              <ellipse cx="45.2" cy="18" rx="2.5" ry="3.4" transform="rotate(216 45.2 18)"/>
+              <ellipse cx="43" cy="11.2" rx="2.5" ry="3.4" transform="rotate(288 43 11.2)"/>
+            </g>
+            <circle cx="49" cy="13.2" r="2" fill="currentColor"/>
+          </svg>
+          <span>Bloom Café</span>
+        </a>
         <nav class="site-nav" aria-label="Primary navigation">
           <ul class="nav-list">
             <li><a href="#menu">Menu</a></li>
@@ -42,9 +62,9 @@
     <main id="main">
       <section class="hero" id="hero" aria-labelledby="hero-title">
         <div class="hero__inner">
-          <p class="hero__eyebrow">Bloom Cafe</p>
-          <h1 id="hero-title">[Headline]</h1>
-          <p class="hero__lede">[Supporting line — verified café copy pending.]</p>
+          <p class="hero__eyebrow">Bloom Café</p>
+          <h1 id="hero-title">Welcome to Bloom Café</h1>
+          <p class="hero__lede">Sip the moment — where great coffee meets genuine connection.</p>
           <div class="hero__actions">
             <a class="button" href="#menu">View the menu</a>
             <button class="button button--secondary" type="button" data-booking-open aria-haspopup="dialog" aria-controls="booking">Book a table</button>
@@ -52,41 +72,37 @@
         </div>
       </section>
 
-      <!-- No verified menu items or prices exist in this project yet.
-           The placeholders below are intentional; replace them only with
-           user-verified names and prices. Never invent either. -->
+      <!-- Demo menu for the temporary site build; replace with final menu and prices before launch. -->
       <section class="section" id="menu" aria-labelledby="menu-title">
         <div class="section__inner">
           <div class="section-heading">
             <h2 id="menu-title">Menu</h2>
-            <p class="section__lede">[Menu items and prices are pending verified copy.]</p>
+            <p class="section__lede">Small-batch coffee, bright plates, and a seat for every kind of afternoon.</p>
           </div>
 
           <div class="menu-grid">
             <article class="menu-card menu-card--featured">
-              <h3 class="menu-card__title">[Signature drink]</h3>
-              <p class="menu-card__price">Price: [to confirm]</p>
-              <p class="menu-card__note">[Description pending verification.]</p>
+              <h3 class="menu-card__title">Signature Bloom Latte</h3>
+              <p class="menu-card__price">AED 10</p>
+              <p class="menu-card__note">House espresso, oat milk, vanilla bean.</p>
             </article>
 
             <article class="menu-card">
-              <h3 class="menu-card__title">[Coffee item]</h3>
-              <p class="menu-card__price">Price: [to confirm]</p>
+              <h3 class="menu-card__title">Cold Brew Tonic</h3>
+              <p class="menu-card__price">AED 12</p>
+              <p class="menu-card__note">18-hour steep, fever-tree tonic, orange twist.</p>
             </article>
 
             <article class="menu-card">
-              <h3 class="menu-card__title">[Tea item]</h3>
-              <p class="menu-card__price">Price: [to confirm]</p>
+              <h3 class="menu-card__title">Matcha Cloud</h3>
+              <p class="menu-card__price">AED 15</p>
+              <p class="menu-card__note">Ceremonial matcha, house-made vanilla syrup.</p>
             </article>
 
-            <article class="menu-card">
-              <h3 class="menu-card__title">[Pastry item]</h3>
-              <p class="menu-card__price">Price: [to confirm]</p>
-            </article>
-
-            <article class="menu-card">
-              <h3 class="menu-card__title">[Food item]</h3>
-              <p class="menu-card__price">Price: [to confirm]</p>
+            <article class="menu-card menu-card--wide">
+              <h3 class="menu-card__title">Avocado Toast</h3>
+              <p class="menu-card__price">AED 18</p>
+              <p class="menu-card__note">Sourdough, smashed avo, chili flakes, lemon.</p>
             </article>
           </div>
         </div>
@@ -96,11 +112,20 @@
         <div class="section__inner split">
           <div class="split__text">
             <h2 id="about-title">About</h2>
-            <p>[Brand story to be provided]</p>
+            <p>Bloom Café began as a dream to create a neighborhood third place where great coffee meets genuine connection — a warm corner for friends sharing life's small victories.</p>
           </div>
           <figure class="split__media">
-            <div class="media-placeholder" role="img" aria-label="Café image placeholder">
-              <span aria-hidden="true">[Café image to be provided]</span>
+            <div class="media-placeholder media-placeholder--cafe" role="img" aria-label="Warm café interior illustration with a coffee cup and a small flower">
+              <svg class="media-placeholder__icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 32h28v9.5A11.5 11.5 0 0 1 31.5 53h-3A11.5 11.5 0 0 1 15 41.5V32Z"/>
+                  <path d="M43 35h3a6.5 6.5 0 0 1 0 13h-3"/>
+                  <path d="M11 57h37"/>
+                  <path d="M23 28c-3.2-3.2 3.2-5.8 0-9"/>
+                  <path d="M31 28c-3.2-3.2 3.2-5.8 0-9"/>
+                </g>
+              </svg>
+              <span class="media-placeholder__label" aria-hidden="true">Slow mornings, warm corners</span>
             </div>
           </figure>
         </div>
@@ -112,7 +137,32 @@
             <h2 id="hours-title">Hours</h2>
           </div>
           <div class="hours-panel">
-            <p class="hours-panel__value">[Opening hours]</p>
+            <table class="hours-table" aria-labelledby="hours-title">
+              <thead>
+                <tr>
+                  <th scope="col">Day</th>
+                  <th scope="col">Hours</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Monday–Thursday</th>
+                  <td>7 AM – 10 PM</td>
+                </tr>
+                <tr>
+                  <th scope="row">Friday</th>
+                  <td>7 AM – 11 PM</td>
+                </tr>
+                <tr>
+                  <th scope="row">Saturday</th>
+                  <td>7 AM – 11 PM</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sunday</th>
+                  <td>7 AM – 9 PM</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -121,11 +171,18 @@
         <div class="section__inner split">
           <div class="split__text">
             <h2 id="location-title">Location</h2>
-            <p>[Address to be provided]</p>
+            <p>123 Bloom Street, Dubai</p>
           </div>
           <div class="split__media">
-            <div class="media-placeholder media-placeholder--map" role="img" aria-label="Map placeholder">
-              <span aria-hidden="true">[Map to be provided]</span>
+            <div class="media-placeholder media-placeholder--map" role="img" aria-label="Stylized map with a pin for Bloom Café at 123 Bloom Street, Dubai">
+              <svg class="media-placeholder__icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M32 56s17-18.4 17-30a17 17 0 1 0-34 0c0 11.6 17 30 17 30Z"/>
+                  <circle cx="32" cy="26" r="5.5"/>
+                  <path d="M18 56h28"/>
+                </g>
+              </svg>
+              <span class="media-placeholder__label media-placeholder__label--location" aria-hidden="true">123 Bloom Street · Dubai</span>
             </div>
           </div>
         </div>
@@ -134,8 +191,8 @@
 
     <footer class="site-footer">
       <div class="site-footer__inner">
-        <p class="site-footer__brand">Bloom Cafe</p>
-        <p class="site-footer__note">Website content is in progress; business details are pending verification.</p>
+        <p class="site-footer__brand">Bloom Café</p>
+        <p class="site-footer__note">A neighborhood coffee shop in Dubai — come for the coffee, stay for the conversation.</p>
       </div>
     </footer>
     </div>

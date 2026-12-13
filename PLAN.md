@@ -354,7 +354,7 @@ The zero image totals are measured facts, not an image-optimisation claim. The p
 | CSS syntax | Braces/parentheses balanced: tokens 21/21 and 84/84; typography 14/14 and 33/33; site 132/132 and 278/278. |
 | Token references | 77 definitions and 65 distinct uses; only `var(--header-height, 5rem)` is intentionally undefined. |
 | JavaScript | `node --check js/booking.js` passes; six listeners; no network primitives. |
-| Metadata lengths | Title 32 characters; description 139 characters. |
+| Metadata lengths | Title 27 characters; description 121 characters. |
 | Git hygiene | `git diff --check` passes. |
 | WCAG | Static Step 9 checks remain unchanged; no rendered or assistive-technology confirmation was possible. |
 
@@ -521,18 +521,29 @@ Earlier placeholders from Steps 3–4 remain in place: [Headline], [Supporting l
 
 ## Final report
 
-**Status:** All 10 steps complete. The project is delivered as a static site with intentional placeholders; it is not a production launch and makes no WCAG conformance claim.
+**Status:** All 10 steps complete. The original delivery used intentional placeholders; a post-Step 10 refresh now supplies temporary demo content and an inline logo. It is not a production launch and makes no WCAG conformance claim.
 
 | Area | Outcome |
 |---|---|
 | Scope | Semantic single-page site: header/nav, hero, menu, about, hours, location, footer, and a native-dialog booking mockup. |
-| Payload | CSS 29,169 bytes (28.49 KiB); JavaScript 2,964 bytes (2.89 KiB); images 0 bytes; hero 0 bytes. All stated budgets pass. |
-| Build | No build command, package, framework, dependency install, web font, SVG, or image asset. Static HTTP smoke test returned 200 for every local resource. |
+| Payload | CSS 30,805 bytes (30.08 KiB); JavaScript 2,964 bytes (2.89 KiB); external images 0 bytes; hero 0 bytes. All stated budgets pass. |
+| Build | No build command, package, framework, dependency install, web font, external SVG, or image asset. Static HTTP smoke test returned 200 for every local resource. |
 | Verification | Static HTML/link/ARIA/CSS/JS/XML checks pass. Lighthouse, axe, pa11y, browser, rendered viewport, dark-mode, keyboard, and assistive-technology checks are not run. |
-| Metadata | Title 32 characters; description 139 characters; light/dark theme colours verified; canonical, `og:image`, `og:url`, and sitemap `<loc>` remain `[to confirm]`; no JSON-LD. |
+| Metadata | Title 27 characters; description 121 characters; light/dark theme colours verified; canonical, `og:image`, `og:url`, and sitemap `<loc>` remain `[to confirm]`; no JSON-LD. |
 | Accessibility | WCAG 2.2 AA target; static audit only. One h1, no heading skips, unique IDs, resolving references, 2px focus ring, 44px target minimums, and recorded contrast ratios. No rendered or AT conformance claim. |
 | Performance | LCP/INP/CLS not measured — tool not available. Code inspection finds no image or font LCP requests; the hero text is the likely LCP candidate; six listeners and no network calls; below-fold `content-visibility` has an unmeasured CLS/print trade-off. |
 | Browser baseline | Chrome 120+, Edge 120+, Firefox 120+, Safari 17.4+ target; none tested. Feature fallbacks are recorded in the Step 10 record and REPORT.md. |
-| Launch blockers | Verified hero/menu/about/hours/address/map/footer content; production origin and canonical/OG/sitemap URLs; social image; booking endpoint, privacy, and spam/error handling; browser/AT verification. |
+| Launch blockers | Approved hero/menu/about/hours/address/map/footer content; production origin and canonical/OG/sitemap URLs; social image; booking endpoint, privacy, and spam/error handling; browser/AT verification. |
 
 The full report, including the browser/viewport matrix, tests actually run, tests not run, known issues, and open questions, is in `REPORT.md`.
+
+## Post-Step 10 demo content refresh (2026-12-13)
+
+- Replaced visible placeholders with the requested temporary demo copy: the hero headline and lede, four menu cards with prices and descriptions, the brand story, the hours table, the address, and the footer note.
+- Added a temporary inline SVG logo of a coffee cup with a small flower in the header. The SVG uses currentColor throughout and is hidden from assistive technology because the adjacent visible wordmark supplies the link name.
+- Replaced the café and map media placeholders with styled CSS gradient boxes, inline icons, and meaningful role=img labels.
+- Added a semantic hours table with row headers and an accessible name; the Friday, Saturday, and Sunday opening time is treated as 7 AM, matching the Monday–Thursday opening time.
+- Updated the title, description, and Open Graph title/description to match the demo content. Production canonical, og:image, og:url, and sitemap URL placeholders remain unresolved rather than fabricated.
+- Rebalanced the four-card menu grid so the fourth card spans two columns at the three-column breakpoint. Adjusted the container-query threshold to 51rem to match the grid's three-column minimum.
+- Static checks after the refresh: 31 unique IDs; one h1; 7 fragment links and 0 external anchors; 8 labels for 8 fields; 16 resolving ARIA references; all three inline SVGs parse as XML; CSS braces and parentheses balanced; Node syntax check passes; local HTTP smoke test returns 200 for the page and every local asset; git diff whitespace check passes.
+- Current sizes: CSS 30,805 bytes; HTML 14,144 bytes; JavaScript 2,964 bytes; external image requests 0 bytes. Browser, rendered viewport, dark-mode, keyboard, console, Core Web Vitals, and assistive-technology checks remain not run.

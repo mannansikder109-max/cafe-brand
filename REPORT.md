@@ -1,13 +1,15 @@
 # Bloom Cafe — Final Report
 
 **Step 10 final review — 2026-12-13.**
-**Status:** All 10 steps complete. The project is delivered as a static site with intentional placeholders for unverified business content.
+**Status:** All 10 steps complete. The original Step 10 delivery used intentional placeholders for unverified business content; a post-Step 10 demo content refresh now supplies temporary visible copy and an inline logo.
+
+**Post-Step 10 demo content refresh — 2026-12-13.** Visible placeholder copy in the hero, menu, about, hours, location, and footer has been replaced with the requested temporary demo content. The header now uses a temporary inline SVG logo (a coffee cup with a small flower) drawn with currentColor, and the café and map media slots use styled CSS gradient boxes with inline icons. Current static sizes are: CSS 30,805 bytes; HTML 14,144 bytes; JavaScript 2,964 bytes; external image requests 0 bytes. The demo prices, hours, address, and brand story are illustrative and not verified business facts. Browser, rendered visual, console, Core Web Vitals, and assistive-technology checks remain not run. The Step 10 measurements and placeholder references below are retained as historical context; this note is current where they conflict.
 
 ## Summary
 
-Bloom Cafe is a single-page static website built with semantic HTML, hand-written CSS, and one small vanilla-JavaScript enhancement. There is no framework, package dependency, build command, web font, raster image, SVG asset, or external asset request.
+Bloom Cafe is a single-page static website built with semantic HTML, hand-written CSS, and one small vanilla-JavaScript enhancement. There is no framework, package dependency, build command, web font, raster image, external SVG asset, or external asset request.
 
-Step 10 measured the uncompressed payload and found it comfortably inside the stated budgets: CSS is 29,169 bytes, JavaScript is 2,964 bytes, and both initial-viewport and hero image payloads are 0 bytes because no image assets exist. The local static server returned HTTP 200 for the page and every local asset. The static markup, link and ARIA references, CSS syntax, JavaScript syntax, token references, and sitemap XML were re-checked.
+Step 10 measured the uncompressed payload and found it comfortably inside the stated budgets: CSS is 30,805 bytes, JavaScript is 2,964 bytes, and external initial-viewport and hero image payloads are 0 bytes because the only graphics are inline SVG markup. The local static server returned HTTP 200 for the page and every local asset. The static markup, link and ARIA references, CSS syntax, JavaScript syntax, token references, and sitemap XML were re-checked.
 
 No browser or layout engine was available. Lighthouse, axe, and pa11y were not installed and offline `npx --no-install` probes returned `ENOTCACHED`. Core Web Vitals, browser console/network, rendered cross-browser, viewport, keyboard, dark-mode, and assistive-technology checks are therefore **not measured or not run**, not passed. The site is ready for content and production-metadata completion, but not ready for a production launch or a WCAG conformance claim.
 
@@ -33,11 +35,11 @@ Step 10 specifically changed `DESIGN.md`, `PLAN.md`, `css/site.css`, `css/typogr
 
 - **Steps 2–5 — foundation:** semantic header, wrapping navigation, single-H1 hero, menu grid, about, hours, and location sections; a responsive single-column/multi-column layout; design tokens; automatic light/dark colour strategy; global focus ring; and a container-query enhancement for the featured menu card.
 - **Step 6 — booking mockup:** a native `<dialog>` opened by a secondary button, `showModal()`, `#page.inert`, focus return, labels and error descriptions, native HTML5 validation, `aria-invalid`, and a visible status message. The form never sends data.
-- **Step 7 — asset decision:** the existing text wordmark remains the logo and is labelled temporary. No SVG, raster, font, or social image asset was invented.
+- **Step 7 — asset decision (superseded by the demo refresh):** the original build used a temporary text wordmark. The refresh adds an inline SVG logo; no external SVG, raster, font, or social image asset was invented.
 - **Step 8 — motion guards:** short colour/transform transitions, dialog entrance/exit using `@starting-style` and discrete transitions where available, and reduced-motion, reduced-transparency, more-contrast, and reduced-data preference guards. No parallax, autoplay, or scroll-jacking.
 - **Step 9 — accessibility and metadata:** one-h1/heading-order and landmark audit, skip link, footer, visible focus contract, 44px target minimums, WCAG 2.2 static checks, title/description/OG/Twitter/canonical/theme-color metadata, and `robots.txt` plus `sitemap.xml` placeholders.
 - **Step 10 — performance and cleanup:** `content-visibility: auto` with `contain-intrinsic-size: 1px 500px` on `#about`, `#hours`, and `#location` only; removed one unused utility; replaced the `:has()`-based scroll lock with a JavaScript-managed `.dialog-open` class; added an `aria-invalid` sibling fallback for visible field errors; and recorded the performance budget in `DESIGN.md`.
-- **Intentional non-features:** no analytics, booking backend, CMS, framework, build step, npm dependency, web font, image asset, social image, or JSON-LD block.
+- **Intentional non-features:** no analytics, booking backend, CMS, framework, build step, npm dependency, web font, external image asset, social image, or JSON-LD block.
 
 ## Placeholders
 
@@ -92,16 +94,16 @@ No build command exists, so the site was served as static files with `python3 -m
 
 | Budget | Limit | Actual | Status |
 |---|---:|---:|---|
-| Total CSS | 50 KB | 29,169 bytes / 28.49 KiB / 29.17 KB | **PASS** |
+| Total CSS | 50 KB | 30,805 bytes / 30.08 KiB / 30.80 KB | **PASS** |
 | Total JavaScript | 30 KB | 2,964 bytes / 2.89 KiB / 2.96 KB | **PASS** |
-| Initial-viewport images | 500 KB | 0 bytes; no `<img>`, `<picture>`, or SVG | **PASS** |
+| Initial-viewport images | 500 KB | 0 external bytes; three inline SVG marks | **PASS** |
 | Hero image | 100 KB | 0 bytes; there is no hero image | **PASS** |
 
-The initial-viewport image total is zero because the page ships no image asset at all; this is a measured fact, not an image-optimisation claim. There are no web fonts or `@font-face` rules, so there is no font-download budget or font-display decision to measure.
+The external initial-viewport image total is zero because the page ships no image file; the three SVG graphics are inline markup. This is a measured fact, not an image-optimisation claim. There are no web fonts or `@font-face` rules, so there is no font-download budget or font-display decision to measure.
 
 **Core Web Vitals — not measured — tool not available.** No Lighthouse, browser, or layout engine was available. The following is code inspection only:
 
-- **LCP risk:** the likely LCP candidate is the hero heading text. There is no hero image, no web font, and no image preload. Three hand-written CSS files (29.17 KB total) are render-blocking in the head. No score was measured.
+- **LCP risk:** the likely LCP candidate is the hero heading text. There is no hero image, no web font, and no image preload. Three hand-written CSS files (30.08 KiB total) are render-blocking in the head. No score was measured.
 - **INP risk:** six event listeners cover dialog open/close, native invalid/input, and submit. The handlers are synchronous, scan at most eight form fields, and perform no network request. No interaction latency was measured.
 - **CLS risk:** no `<img>`, no `@font-face`, and placeholders use `aspect-ratio` rather than late-loading assets, which removes common image/font shift sources. The new below-fold `content-visibility` uses a 500px intrinsic placeholder; if a section's real height differs, scrollbar geometry can change when it first renders. This trade-off and print behaviour were not measured.
 
@@ -121,7 +123,7 @@ Feature audit by code inspection. Support versions below are known platform supp
 | Feature | Use in this project | Fallback / baseline note |
 |---|---|---|
 | `@layer` | Layer order and token/base layers in `tokens.css`. | No `@supports` fallback. Baseline browsers support layers; older browsers are outside the target. |
-| `@container` | Featured menu card spans two columns at container width 56rem. | `@supports not (container-type: inline-size)` plus `@media (min-width: 64rem)` retains the viewport fallback. |
+| `@container` | Featured and wide menu cards span two columns at container width 51rem. | `@supports not (container-type: inline-size)` plus `@media (min-width: 64rem)` retains the viewport fallback. |
 | `light-dark()` | Paired light/dark colour tokens. | `@supports not (color: light-dark(white, black))` plus `prefers-color-scheme: dark` and sRGB hex values. Chrome/Edge 120 and Safari 17.4 take the fallback. |
 | `@starting-style` | Dialog and backdrop entrance states. | No `@supports` branch. Unsupported browsers ignore the entrance enhancement and still show/open the dialog. Firefox 120 and Safari 17.4 may skip the animation. |
 | `:has()` | Field-error visibility enhancement. | Sibling `input[aria-invalid="true"] + .field-error` / textarea equivalent fallback. Scroll lock no longer depends on `:has()`; it uses the JavaScript-managed `.dialog-open` class. No `@supports` branch. Firefox 120 may ignore `:has()` but the error fallback remains. |
@@ -144,15 +146,15 @@ Viewport checks:
 |---|---|
 | Build command | **No build command exists.** No `package.json`, lockfile, bundler, or test script was found. Static files were served with `python3 -m http.server`. |
 | Local HTTP smoke test | **PASS:** `/` and `/index.html` 200 `text/html`; `css/tokens.css`, `css/typography.css`, `css/site.css` 200 `text/css`; `js/booking.js` 200 `text/javascript`; `robots.txt` 200 `text/plain`; `sitemap.xml` 200 `text/xml`. |
-| HTML parser and structure | **PASS static:** 31 unique IDs, no duplicates; one `h1`; 11 headings with no order skips; one header/nav/main/footer; 3 buttons; 8 form fields. |
+| HTML parser and structure | **PASS static:** 31 unique IDs, no duplicates; one `h1`; 10 headings with no order skips; one header/nav/main/footer; 3 buttons; 8 form fields. |
 | Internal links | **PASS static:** 7 fragment links; every fragment resolves to an ID; 0 external anchors; stylesheet and script paths resolve over HTTP. |
-| ARIA and labels | **PASS static:** 15 ARIA references resolve; 8 explicit labels match field IDs; no rough unlabelled field; no positive tabindex; no icon-only button. |
-| Metadata lengths | **PASS:** title 32 characters; description 139 characters. |
-| CSS syntax | **PASS static balance:** tokens 21/21 braces and 84/84 parentheses; typography 14/14 and 33/33; site 132/132 and 278/278. |
-| CSS token references | **PASS static:** 77 token definitions, 65 distinct uses; the only missing use is the intentional `var(--header-height, 5rem)` fallback. |
-| CSS cleanup | **PASS static:** `.placeholder-note` removed; no current HTML class lacks a rule except the JavaScript-added `.dialog-open` state. Repeated selectors are intentional theme/state/media overrides, not accidental duplicates. |
+| ARIA and labels | **PASS static:** 16 ARIA references resolve; 8 explicit labels match field IDs; no rough unlabelled field; no positive tabindex; no icon-only button. |
+| Metadata lengths | **PASS:** title 27 characters; description 121 characters. |
+| CSS syntax | **PASS static balance:** tokens 21/21 braces and 84/84 parentheses; typography 14/14 and 33/33; site 143/143 and 299/299. |
+| CSS token references | **PASS static:** 78 token definitions, 66 distinct uses; the only missing use is the intentional `var(--header-height, 5rem)` fallback. |
+| CSS cleanup | **PASS static:** brand__status, hours-panel__value, and placeholder-note removed; the new logo, media, and hours-table classes have rules; no current HTML class lacks a rule except the JavaScript-added dialog-open state. Repeated selectors are intentional theme/state/media overrides, not accidental duplicates. |
 | JavaScript | **PASS:** `node --check js/booking.js`; 6 listeners, all with existing targets; no `fetch`, `XMLHttpRequest`, `sendBeacon`, or `WebSocket`. |
-| Performance budgets | **PASS:** 29,169 bytes CSS; 2,964 bytes JS; 0 bytes images; 0 bytes hero. |
+| Performance budgets | **PASS:** 30,805 bytes CSS; 2,964 bytes JS; 0 external image bytes; 0 hero bytes. |
 | Crawl files | **PASS static:** `sitemap.xml` parses as XML and has one `loc`; `robots.txt` contains `Allow: /` and `Sitemap:`. The values remain placeholders. |
 | Git hygiene | **PASS:** `git diff --check` reports no whitespace errors. |
 | Browser console and failed requests | **Not run** — no browser. HTTP smoke tests cannot detect console errors or rendered request failures. |
@@ -167,7 +169,7 @@ Viewport checks:
 - **axe or pa11y:** packages were not cached; offline `npx --no-install` returned `ENOTCACHED`. No install or network fetch was attempted.
 - **Rendered browser checks:** Chrome, Edge, Firefox, and Safari were not run; no screenshots or DevTools inspection exist.
 - **Viewport checks:** 320, 375, 768, 1024, and 1440px were not rendered; horizontal scroll, text overlap, and image cropping are **not verified**.
-- **Visual check after Step 10 cleanup:** not run; the unused CSS removal is static-only and `content-visibility` is unrendered.
+- **Visual check after the demo refresh:** not run; the new inline logo, gradient media boxes, hours table, and content-visibility are unrendered.
 - **Keyboard/focus/dialog/form:** Tab and Shift+Tab order, focus trap, Escape, focus return, validation timing, and visible error text were not run in a browser.
 - **Dark/light rendering and preferences:** not run; static token/contrast checks are not a rendered theme test.
 - **Assistive technology:** no screen-reader/AT test was run.
@@ -177,16 +179,16 @@ Viewport checks:
 ## Known issues/deferrals
 
 - **No production metadata:** canonical, `og:url`, `og:image`, and the sitemap `<loc>` remain `[to confirm]`; the robots sitemap path is relative and must become absolute. Launch would fail metadata/crawl expectations until these are supplied.
-- **No verified business content:** hero, menu, about, hours, address, map, and footer facts remain placeholders. No telephone, price, hours, address, booking endpoint, award, rating, or social account was invented.
+- **No verified business content:** the visible hero, menu, about, hours, address, map label, and footer now use requested demo copy. Prices, hours, address, and brand story are illustrative, not verified. No telephone, booking endpoint, award, rating, or social account was invented.
 - **No JSON-LD:** intentionally deferred until name, address, opening hours, and telephone are verified.
-- **No images or social image:** the image/hero budgets pass at zero bytes only because no assets exist; a real hero or 1200×630 social image would need optimisation and measurement.
+- **No external images or social image:** the image/hero budgets pass at zero external bytes because the page uses only inline SVG markup; a real hero or 1200×630 social image would need optimisation and measurement.
 - **No production booking service:** the form is a front-end mockup and never sends data. A real endpoint, spam protection, privacy notice, and error handling are deferred.
 - **Core Web Vitals are unmeasured:** LCP/INP/CLS claims are not made. Code inspection suggests low image/font risk, but the render-blocking CSS and `content-visibility` placeholder behaviour need real measurement.
 - **`content-visibility` trade-off:** `contain-intrinsic-size: 1px 500px` may cause a scrollbar shift when a deferred section first renders, and print/find-in-page behaviour is unverified. The hero is deliberately excluded.
 - **Target-browser gaps:** Firefox 120 may ignore `:has()` and `@starting-style`; Safari 17.4 may ignore `light-dark()` and `@starting-style`; Chrome/Edge 120 take the `light-dark()` fallback. The error-text and scroll-lock fallbacks reduce `:has()` dependency, but no target browser was run.
 - **No build/minification:** CSS and JS are hand-written and uncompressed; the measured sizes are still within budget.
 - **No accessibility conformance claim:** static checks and contrast arithmetic cannot substitute for rendered focus, zoom/reflow, browser validation, or screen-reader testing.
-- **No user content existed to overwrite:** the project began empty; Step 10 changed no `index.html` copy. The only removal was the unused `.placeholder-note` CSS rule.
+- **Demo content is not final verified content:** the visible page now uses requested temporary copy. Approved business facts, menu prices, hours, and production metadata still need to replace it before launch.
 
 ## Open questions
 
