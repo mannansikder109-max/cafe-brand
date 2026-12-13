@@ -81,12 +81,6 @@ p:last-child {
   text-transform: uppercase;
 }
 
-.placeholder-note {
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  line-height: var(--leading-small);
-}
-
 /* Links are distinguishable without colour alone. */
 a {
   color: var(--color-accent);

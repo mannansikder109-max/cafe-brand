@@ -17,7 +17,7 @@
 - [x] **Step 7 — Logo, SVG assets, and images (modern).** DONE. Reuse the existing text wordmark and label it temporary; no SVG, raster, or font asset exists, so asset cleanup, responsive variants, and LCP preload are recorded as not applicable or deferred.
 - [x] **Step 8 — Motion and interaction (modern).** DONE. Add guarded CSS-only hover/focus animation, a dialog entrance/exit with @starting-style and allow-discrete, and global reduced-motion, reduced-transparency, contrast, and reduced-data guards. No JavaScript reveal or parallax.
 - [x] **Step 9 — Accessibility, metadata, and social sharing (modern).** DONE. Static WCAG 2.2 checks, one-h1/heading order, landmarks and footer, accessible names, 2.4.11/2.4.12 focus checks, 2.5.8 target sizes, final light/dark contrast table, title/description/OG/Twitter/canonical/theme-color metadata, robots/sitemap audit. No rendered or automated browser test was possible.
-- [ ] **Step 10 — Final review.** Re-check all pages, confirm no user content was overwritten, and summarize verified outcomes.
+- [x] **Step 10 — Final review.** DONE. Re-checked the single page, verified payload budgets, audited browser features and fallbacks, added below-fold rendering deferral, removed one unused CSS utility, and created REPORT.md. No browser or layout engine was available, so rendered, Core Web Vitals, console, viewport, and assistive-technology checks remain not run.
 
 ## Step 6 record — Booking form
 
@@ -31,7 +31,7 @@
 - `56rem` = 896px: gutter 35.84px; section content 824.32px; menu auto-fit yields 3 columns. The menu container is 824.32px, below the `56rem` (896px) container threshold, so the featured card spans one column.
 - `64rem` = 1024px: gutter 40.96px; section content 942.08px; menu auto-fit yields 3 columns. The container is above the threshold, so the featured card spans two columns.
 - Header/nav width is below the available inner width at both sizes in the static calculation; no breakpoint change was made. The existing `56rem` container threshold and `64rem` fallback remain unchanged.
-- Rendered confirmation remains pending for Step 10 because no browser is available.
+- Rendered confirmation remains pending because Step 10 found no browser or layout engine.
 
 ### Form behavior before this step
 
@@ -273,7 +273,7 @@ The complete measured light/dark table is in DESIGN.md under Final contrast (Ste
 | HTTP smoke test | PASS: /, three CSS files, js/booking.js, robots.txt, and sitemap.xml return 200 with expected content types. |
 | git diff --check | PASS. |
 
-### Pending for Step 10 or launch
+### Pending for launch or rendered verification (Step 10 could not run browser checks)
 
 - Production origin for canonical, og:url, sitemap.xml loc, and the absolute robots Sitemap URL.
 - A verified 1200×630 Open Graph image and its URL.
@@ -282,6 +282,93 @@ The complete measured light/dark table is in DESIGN.md under Final contrast (Ste
 - CafeOrCoffeeShop JSON-LD only after name, address, openingHours, and telephone are all verified.
 - Rendered/browser checks: axe or pa11y, light/dark rendering, 320/1440 reflow, keyboard Tab/Shift+Tab, Enter/Space, dialog focus trap and return, and assistive-technology announcement.
 - Rendered confirmation of 2.4.11, 2.4.12, and 2.5.8 at actual font sizes and zoom levels.
+
+## Step 10 record — Performance, cross-browser, final report
+
+**Status:** Step 10 DONE.
+
+### Build and serving
+
+- No build command exists: the project has no `package.json`, lockfile, bundler, test script, or dependency install. The static site was served with `python3 -m http.server`.
+- HTTP smoke test: `/` and `/index.html` returned 200 `text/html`; all three CSS files returned 200 `text/css`; `js/booking.js` returned 200 `text/javascript`; `robots.txt` returned 200 `text/plain`; `sitemap.xml` returned 200 `text/xml`.
+- Browser console and failed-request checks were **not run**: no browser binary or layout engine is installed. The HTTP smoke test cannot substitute for DevTools.
+
+### Performance budget
+
+Budgets are uncompressed and the project has no build-time minification.
+
+| Budget | Limit | Actual | Status |
+|---|---:|---:|---|
+| Total CSS | 50 KB | 29,169 bytes / 28.49 KiB / 29.17 KB | PASS |
+| Total JavaScript | 30 KB | 2,964 bytes / 2.89 KiB / 2.96 KB | PASS |
+| Initial-viewport images | 500 KB | 0 bytes; no image, picture, or SVG element | PASS |
+| Hero image | 100 KB | 0 bytes; no hero image exists | PASS |
+
+The zero image totals are measured facts, not an image-optimisation claim. The page has no `<img>`, `<picture>`, SVG, background-image request, `@font-face`, or web font request.
+
+### Core Web Vitals — not measured — tool not available
+
+- Lighthouse was not installed. Offline `npx --no-install lighthouse --version` returned `ENOTCACHED`; no install or network fetch was attempted.
+- **LCP:** code inspection only. The likely candidate is the hero heading text; there is no hero image, no web font, and no image preload. Three hand-written CSS files (29.17 KB total) are render-blocking in the head. No LCP score was measured.
+- **INP:** code inspection only. Six listeners cover dialog open/close, native invalid/input, and submit. The handlers are synchronous, scan at most eight fields, and send no network request. No interaction latency was measured.
+- **CLS:** code inspection only. There are no images or `@font-face` rules, and placeholders use `aspect-ratio`. The new below-fold `content-visibility` uses a 500px intrinsic placeholder; if a section's real height differs, scrollbar geometry can change when it first renders. This risk and print behaviour were not measured.
+- No LCP, INP, CLS, TBT, or Lighthouse score is claimed.
+
+### Rendering deferral
+
+- Added `content-visibility: auto` and `contain-intrinsic-size: 1px 500px` to `#about`, `#hours`, and `#location` only.
+- The hero and menu were intentionally excluded. Unsupported browsers ignore the declarations. Rendered performance, scrollbar stability, and print/find-in-page behaviour were not checked.
+
+### Browser baseline and feature audit
+
+**Tested browsers: none.** The target is Chrome 120+, Edge 120+, Firefox 120+, and Safari 17.4+ (desktop and mobile equivalents). No Chromium, Chrome, Firefox, or Safari binary and no layout engine is available. Support versions below are known platform support, not runtime measurements in this environment.
+
+| Feature | Project use | Fallback and baseline note |
+|---|---|---|
+| `@layer` | Layer order and token/base layers in `tokens.css`. | No `@supports` fallback. All target browsers support layers; older browsers are outside the target. |
+| `@container` | Featured menu card spans two columns at container width 56rem. | `@supports not (container-type: inline-size)` plus `@media (min-width: 64rem)` fallback. |
+| `light-dark()` | Paired light/dark colour tokens. | `@supports not` plus `prefers-color-scheme: dark` and sRGB hex values. Chrome/Edge 120 and Safari 17.4 take the fallback. |
+| `@starting-style` | Dialog and backdrop entrance states. | No `@supports` branch; unsupported browsers ignore the entrance enhancement and still open the dialog. Firefox 120 and Safari 17.4 may skip the animation. |
+| `:has()` | Visible field-error enhancement. | Sibling `input[aria-invalid="true"] + .field-error` and textarea equivalent fallback. Scroll lock moved to the JavaScript-managed `.dialog-open` class. No `@supports` branch. Firefox 120 may ignore `:has()` but the error fallback remains. |
+| `dvh` | `max-height: 90dvh` on the booking dialog. | Preceded by `max-height: 90vh`. All target browsers support `dvh`; the fallback remains. |
+| `content-visibility` (Step 10) | Deferred rendering for about, hours, and location. | Progressive property; unsupported browsers ignore it. Not applied to the hero. No rendered result was measured. |
+
+### Cleanup and listener audit
+
+- Removed the unused `.placeholder-note` rule from `css/typography.css`. No current HTML uses it; no page copy changed.
+- No harmful duplicate selectors were found. Repeated selectors are intentional theme, state, media, container, or supports overrides.
+- `body:has(.booking-dialog[open])` was replaced with `body.dialog-open`. The class is added on open, removed on close, and removed if `showModal()` throws.
+- Error text still uses `:has()` as an enhancement, with the `aria-invalid` sibling fallback for browsers without `:has()`.
+- All six JavaScript listeners target existing elements: booking open button, close buttons, dialog close, form invalid, form input, and form submit. No orphan listener or missing selector was found.
+- No `fetch`, `XMLHttpRequest`, `sendBeacon`, or `WebSocket` exists in `js/booking.js`.
+- `index.html` was not changed in Step 10. No user-supplied copy existed; the only removal was one unused CSS utility.
+
+### Static re-check
+
+| Check | Result |
+|---|---|
+| HTML structure | 31 unique IDs; no duplicates; one `h1`; 11 headings with no order skips; one header/nav/main/footer; 3 buttons; 8 form fields. |
+| Links and fragments | 7 fragment links; all 7 resolve; 0 external anchors; stylesheet and script paths return 200. |
+| Labels and ARIA | 8 explicit labels for 8 fields; 15 ARIA references resolve; no rough unlabelled field; no positive tabindex; no icon-only button. |
+| Internal resources | All eight HTTP targets return 200 with expected content types; sitemap XML parses; robots contains `Allow: /` and a `Sitemap:` line. |
+| CSS syntax | Braces/parentheses balanced: tokens 21/21 and 84/84; typography 14/14 and 33/33; site 132/132 and 278/278. |
+| Token references | 77 definitions and 65 distinct uses; only `var(--header-height, 5rem)` is intentionally undefined. |
+| JavaScript | `node --check js/booking.js` passes; six listeners; no network primitives. |
+| Metadata lengths | Title 32 characters; description 139 characters. |
+| Git hygiene | `git diff --check` passes. |
+| WCAG | Static Step 9 checks remain unchanged; no rendered or assistive-technology confirmation was possible. |
+
+### Browser and viewport checks — not run
+
+- Chrome, Edge, Firefox, and Safari: not run.
+- 320, 375, 768, 1024, and 1440px: not run; horizontal scroll, text overlap, and image cropping are not verified.
+- Dark/light rendering, keyboard Tab/Shift+Tab, focus ring, dialog trap, focus return, native validation timing, and screen-reader announcement: not run.
+- axe/pa11y: offline `npx --no-install` returned `ENOTCACHED`; no install or network fetch was attempted.
+- Visual check after the CSS cleanup and `content-visibility` addition: not run.
+
+### Final report
+
+`REPORT.md` now contains the requested sections: Summary; Files changed; Features added; Placeholders; Verified metadata; WCAG criteria; Performance measured; Browser/viewport matrix; Tests run; Tests NOT run; Known issues/deferrals; Open questions. The project is delivered pending verified business content, production URLs, and a real social image. No production launch or conformance claim is made.
 
 ## Step 2–5 retrofit record
 
@@ -349,7 +436,7 @@ The complete measured light/dark table is in DESIGN.md under Final contrast (Ste
 
 **Registered with `@property` (only durations and radii):** `--duration-fast`, `--duration-base`, `--duration-slow`, `--duration-reveal`, `--radius-xs`, `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-pill`. All other tokens are unregistered.
 
-**Unchanged token families:** typography, spacing, layout, focus-ring width/offset, and easing values. `--focus-ring-width` and `--focus-ring-offset` remain 3px for compatibility, but the global focus rule uses the Step 5R 2px width and 2px offset.
+**Unchanged token families:** typography, spacing, layout, focus-ring width/offset, and easing values. `--focus-ring-width` and `--focus-ring-offset` are 2px; the global focus rule uses that 2px width and 2px offset.
 
 **New global rules:** `html { scroll-padding-top: var(--header-height, 5rem); }` (no `--header-height` token is declared; the 5rem fallback is used) and `:where(*):focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; border-radius: inherit; }`.
 
@@ -368,7 +455,7 @@ The complete measured light/dark table is in DESIGN.md under Final contrast (Ste
 | `vh` to `dvh` replacement in hero/header sizing | Not applicable. Static scan found zero `vh` declarations in the project. |
 | Mobile nav refactor to `<dialog>`/popover | Not applicable. Navigation is native non-JS HTML and CSS already. |
 | Form-specific WCAG criteria (3.3.1, 3.3.3, 3.3.4) | Deferred to Step 6 at the time. Completed in Step 6; see the Step 6 record. |
-| Rendered browser checks (light/dark, tab, focus, console, 320/1440 reflow, container reflow) | Deferred to Step 10. No browser or layout engine is available in this environment; Step 9 performed static accessibility checks only. |
+| Rendered browser checks (light/dark, tab, focus, console, 320/1440 reflow, container reflow) | Deferred to Step 10; Step 10 confirmed no browser or layout engine, so rendered checks are still not run. Step 9 and Step 10 checks are static only. |
 | Production sitemap URL | Deferred until a real origin is supplied. Both crawl files use the required `[to confirm]` placeholder. |
 | Manual theme toggle / stored preference | Not implemented. The approved strategy is automatic system preference only; no JavaScript was added. |
 | `prefers-reduced-transparency` / `prefers-reduced-data` runtime branches | No code branch needed yet: all surfaces are opaque, and no images, video, web fonts, or autoplay media exist. The policy is documented for future assets. |
@@ -412,7 +499,7 @@ These are reported as **not run**, not as passing. Static checks cannot substitu
 - `light-dark()` is used as progressive enhancement; Chrome/Edge 120 and Safari 17.4 may take the fallback while later versions take `light-dark()`.
 - The dark palette is a derived companion to the approved light palette. No dark brand assets exist.
 - `--color-surface-raised` intentionally matches `--color-surface` in light mode and is slightly lighter in dark mode; Step 6 now uses it for the booking dialog.
-- The container threshold `56rem` is an approximation of the old `64rem` viewport breakpoint at the capped content width. Step 6 recorded a static pre-check; rendered confirmation remains pending for Step 10 because no browser is available.
+- The container threshold `56rem` is an approximation of the old `64rem` viewport breakpoint at the capped content width. Step 6 recorded a static pre-check; rendered confirmation remains pending because Step 10 had no browser or layout engine.
 - `--header-height` is not defined; the 5rem fallback is intentional because the header is not sticky and its height varies with wrapping.
 - No production origin was supplied, so no URL was fabricated in `robots.txt` or `sitemap.xml`.
 
@@ -431,3 +518,21 @@ Earlier placeholders from Steps 3–4 remain in place: [Headline], [Supporting l
 - The project root is /root/workspace/bloom-cafe-brand, as specified. It existed but was empty at the time of this step.
 - The request referred to "Steps 1–10 below" but did not include an explicit list; the checklist above is a neutral, reversible plan and may be replaced when the actual steps are supplied.
 - Two similarly named `bloom-cafe-chatbot` projects exist elsewhere under /root/workspace; they were **not** treated as this project and were not copied or modified.
+
+## Final report
+
+**Status:** All 10 steps complete. The project is delivered as a static site with intentional placeholders; it is not a production launch and makes no WCAG conformance claim.
+
+| Area | Outcome |
+|---|---|
+| Scope | Semantic single-page site: header/nav, hero, menu, about, hours, location, footer, and a native-dialog booking mockup. |
+| Payload | CSS 29,169 bytes (28.49 KiB); JavaScript 2,964 bytes (2.89 KiB); images 0 bytes; hero 0 bytes. All stated budgets pass. |
+| Build | No build command, package, framework, dependency install, web font, SVG, or image asset. Static HTTP smoke test returned 200 for every local resource. |
+| Verification | Static HTML/link/ARIA/CSS/JS/XML checks pass. Lighthouse, axe, pa11y, browser, rendered viewport, dark-mode, keyboard, and assistive-technology checks are not run. |
+| Metadata | Title 32 characters; description 139 characters; light/dark theme colours verified; canonical, `og:image`, `og:url`, and sitemap `<loc>` remain `[to confirm]`; no JSON-LD. |
+| Accessibility | WCAG 2.2 AA target; static audit only. One h1, no heading skips, unique IDs, resolving references, 2px focus ring, 44px target minimums, and recorded contrast ratios. No rendered or AT conformance claim. |
+| Performance | LCP/INP/CLS not measured — tool not available. Code inspection finds no image or font LCP requests; the hero text is the likely LCP candidate; six listeners and no network calls; below-fold `content-visibility` has an unmeasured CLS/print trade-off. |
+| Browser baseline | Chrome 120+, Edge 120+, Firefox 120+, Safari 17.4+ target; none tested. Feature fallbacks are recorded in the Step 10 record and REPORT.md. |
+| Launch blockers | Verified hero/menu/about/hours/address/map/footer content; production origin and canonical/OG/sitemap URLs; social image; booking endpoint, privacy, and spam/error handling; browser/AT verification. |
+
+The full report, including the browser/viewport matrix, tests actually run, tests not run, known issues, and open questions, is in `REPORT.md`.

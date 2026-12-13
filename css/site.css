@@ -365,6 +365,15 @@ video {
 
 /* About, hours, location ------------------------------------------------ */
 
+/* Defer rendering for sections below the initial viewport. The hero is
+   intentionally excluded. Unsupported browsers ignore these declarations. */
+#about,
+#hours,
+#location {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 500px;
+}
+
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -465,7 +474,7 @@ video {
 
 /* Booking dialog and form ------------------------------------------------ */
 
-body:has(.booking-dialog[open]) {
+body.dialog-open {
   overflow: hidden;
 }
 
@@ -637,7 +646,9 @@ body:has(.booking-dialog[open]) {
   line-height: var(--leading-small);
 }
 
-.form-field:has(:user-invalid) .field-error {
+.form-field:has(:user-invalid) .field-error,
+.booking-form input[aria-invalid="true"] + .field-error,
+.booking-form textarea[aria-invalid="true"] + .field-error {
   display: block;
 }
 

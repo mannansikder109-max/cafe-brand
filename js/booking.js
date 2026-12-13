@@ -41,6 +41,7 @@
 
     trigger = openButton;
     page.inert = true;
+    document.body.classList.add('dialog-open');
     status.textContent = hasUserInvalidField()
       ? 'Please check the highlighted fields.'
       : 'Fields marked * are required.';
@@ -50,6 +51,7 @@
       dialog.scrollTop = 0;
     } catch (error) {
       page.inert = false;
+      document.body.classList.remove('dialog-open');
     }
   }
 
@@ -67,6 +69,7 @@
 
   dialog.addEventListener('close', () => {
     page.inert = false;
+    document.body.classList.remove('dialog-open');
 
     if (trigger) {
       trigger.focus();
