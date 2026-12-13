@@ -526,7 +526,7 @@ Earlier placeholders from Steps 3–4 remain in place: [Headline], [Supporting l
 | Area | Outcome |
 |---|---|
 | Scope | Semantic single-page site: header/nav, hero, menu, about, hours, location, footer, and a native-dialog booking mockup. |
-| Payload | CSS 30,805 bytes (30.08 KiB); JavaScript 2,964 bytes (2.89 KiB); external images 0 bytes; hero 0 bytes. All stated budgets pass. |
+| Payload | CSS 32,614 bytes (31.85 KiB); JavaScript 2,964 bytes (2.89 KiB); external images 0 bytes; hero 0 bytes. All stated budgets pass. |
 | Build | No build command, package, framework, dependency install, web font, external SVG, or image asset. Static HTTP smoke test returned 200 for every local resource. |
 | Verification | Static HTML/link/ARIA/CSS/JS/XML checks pass. Lighthouse, axe, pa11y, browser, rendered viewport, dark-mode, keyboard, and assistive-technology checks are not run. |
 | Metadata | Title 27 characters; description 121 characters; light/dark theme colours verified; canonical, `og:image`, `og:url`, and sitemap `<loc>` remain `[to confirm]`; no JSON-LD. |
@@ -546,4 +546,15 @@ The full report, including the browser/viewport matrix, tests actually run, test
 - Updated the title, description, and Open Graph title/description to match the demo content. Production canonical, og:image, og:url, and sitemap URL placeholders remain unresolved rather than fabricated.
 - Rebalanced the four-card menu grid so the fourth card spans two columns at the three-column breakpoint. Adjusted the container-query threshold to 51rem to match the grid's three-column minimum.
 - Static checks after the refresh: 31 unique IDs; one h1; 7 fragment links and 0 external anchors; 8 labels for 8 fields; 16 resolving ARIA references; all three inline SVGs parse as XML; CSS braces and parentheses balanced; Node syntax check passes; local HTTP smoke test returns 200 for the page and every local asset; git diff whitespace check passes.
-- Current sizes: CSS 30,805 bytes; HTML 14,144 bytes; JavaScript 2,964 bytes; external image requests 0 bytes. Browser, rendered viewport, dark-mode, keyboard, console, Core Web Vitals, and assistive-technology checks remain not run.
+- Current sizes after the desktop refresh: CSS 32,614 bytes; HTML 15,952 bytes; JavaScript 2,964 bytes; external image requests 0 bytes. Browser, rendered viewport, dark-mode, keyboard, console, Core Web Vitals, and assistive-technology checks remain not run.
+
+## Desktop layout refresh (2026-12-13)
+
+- Raised the shared content maximum to 1200px and kept every main inner container centered with margin-inline auto.
+- Added a desktop hero grid: copy on the left and a large CSS/SVG visual placeholder on the right; the visual is hidden on smaller screens.
+- Kept the header as a single row at 1024px and above with the brand left and horizontal navigation right. No hamburger control exists in the markup.
+- Set the menu to a three-column desktop grid while retaining the featured and wide two-column spans.
+- Reversed About to image-left/text-right at desktop and combined Hours and Location into a two-column visit grid.
+- Widened the booking dialog to 40rem and gave the form a centered 600px maximum.
+- Static checks pass: 31 unique IDs; one h1; 10 headings; 7 fragment links; 8 labels for 8 fields; 16 resolving ARIA references; four inline SVGs parse as XML; CSS braces and parentheses balanced; no HTML class lacks a rule; Node syntax check passes; HTTP smoke test returns 200 for every local asset; git diff whitespace check passes.
+- Browser, rendered viewport, dark-mode, keyboard, console, Core Web Vitals, and assistive-technology checks remain not run.

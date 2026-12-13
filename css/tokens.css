@@ -143,7 +143,7 @@
 
     /* ---------- Layout ---------- */
     --content-narrow: 42rem;
-    --content-max: 72rem;
+    --content-max: 1200px;
     --content-wide: 84rem;
     --measure-prose: 65ch;
     --tap-target: 2.75rem;

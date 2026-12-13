@@ -3,7 +3,7 @@
 **Step 10 final review — 2026-12-13.**
 **Status:** All 10 steps complete. The original Step 10 delivery used intentional placeholders for unverified business content; a post-Step 10 demo content refresh now supplies temporary visible copy and an inline logo.
 
-**Post-Step 10 demo content refresh — 2026-12-13.** Visible placeholder copy in the hero, menu, about, hours, location, and footer has been replaced with the requested temporary demo content. The header now uses a temporary inline SVG logo (a coffee cup with a small flower) drawn with currentColor, and the café and map media slots use styled CSS gradient boxes with inline icons. Current static sizes are: CSS 30,805 bytes; HTML 14,144 bytes; JavaScript 2,964 bytes; external image requests 0 bytes. The demo prices, hours, address, and brand story are illustrative and not verified business facts. Browser, rendered visual, console, Core Web Vitals, and assistive-technology checks remain not run. The Step 10 measurements and placeholder references below are retained as historical context; this note is current where they conflict.
+**Post-Step 10 demo content refresh — 2026-12-13.** Visible placeholder copy in the hero, menu, about, hours, location, and footer has been replaced with the requested temporary demo content. The header now uses a temporary inline SVG logo (a coffee cup with a small flower) drawn with currentColor, and the café and map media slots use styled CSS gradient boxes with inline icons. Current static sizes after the desktop refresh are: CSS 32,614 bytes; HTML 15,952 bytes; JavaScript 2,964 bytes; external image requests 0 bytes. A desktop refresh adds a 1200px centered container, a two-column hero, an image-left About layout, a three-column menu, a two-column Hours/Location visit grid, and a wider centered booking form. The demo prices, hours, address, and brand story are illustrative and not verified business facts. Browser, rendered visual, console, Core Web Vitals, and assistive-technology checks remain not run. The Step 10 measurements and placeholder references below are retained as historical context; this note is current where they conflict.
 
 ## Summary
 
@@ -94,16 +94,16 @@ No build command exists, so the site was served as static files with `python3 -m
 
 | Budget | Limit | Actual | Status |
 |---|---:|---:|---|
-| Total CSS | 50 KB | 30,805 bytes / 30.08 KiB / 30.80 KB | **PASS** |
+| Total CSS | 50 KB | 32,614 bytes / 31.85 KiB / 32.61 KB | **PASS** |
 | Total JavaScript | 30 KB | 2,964 bytes / 2.89 KiB / 2.96 KB | **PASS** |
-| Initial-viewport images | 500 KB | 0 external bytes; three inline SVG marks | **PASS** |
-| Hero image | 100 KB | 0 bytes; there is no hero image | **PASS** |
+| Initial-viewport images | 500 KB | 0 external bytes; four inline SVG marks | **PASS** |
+| Hero image | 100 KB | 0 bytes; no external hero image (inline SVG placeholder) | **PASS** |
 
-The external initial-viewport image total is zero because the page ships no image file; the three SVG graphics are inline markup. This is a measured fact, not an image-optimisation claim. There are no web fonts or `@font-face` rules, so there is no font-download budget or font-display decision to measure.
+The external initial-viewport image total is zero because the page ships no image file; the four SVG graphics are inline markup. This is a measured fact, not an image-optimisation claim. There are no web fonts or `@font-face` rules, so there is no font-download budget or font-display decision to measure.
 
 **Core Web Vitals — not measured — tool not available.** No Lighthouse, browser, or layout engine was available. The following is code inspection only:
 
-- **LCP risk:** the likely LCP candidate is the hero heading text. There is no hero image, no web font, and no image preload. Three hand-written CSS files (30.08 KiB total) are render-blocking in the head. No score was measured.
+- **LCP risk:** the likely LCP candidate is the hero heading text. There is no external hero image, no web font, and no image preload. Three hand-written CSS files (31.85 KiB total) are render-blocking in the head. No score was measured.
 - **INP risk:** six event listeners cover dialog open/close, native invalid/input, and submit. The handlers are synchronous, scan at most eight form fields, and perform no network request. No interaction latency was measured.
 - **CLS risk:** no `<img>`, no `@font-face`, and placeholders use `aspect-ratio` rather than late-loading assets, which removes common image/font shift sources. The new below-fold `content-visibility` uses a 500px intrinsic placeholder; if a section's real height differs, scrollbar geometry can change when it first renders. This trade-off and print behaviour were not measured.
 
@@ -150,11 +150,11 @@ Viewport checks:
 | Internal links | **PASS static:** 7 fragment links; every fragment resolves to an ID; 0 external anchors; stylesheet and script paths resolve over HTTP. |
 | ARIA and labels | **PASS static:** 16 ARIA references resolve; 8 explicit labels match field IDs; no rough unlabelled field; no positive tabindex; no icon-only button. |
 | Metadata lengths | **PASS:** title 27 characters; description 121 characters. |
-| CSS syntax | **PASS static balance:** tokens 21/21 braces and 84/84 parentheses; typography 14/14 and 33/33; site 143/143 and 299/299. |
+| CSS syntax | **PASS static balance:** tokens 21/21 braces and 84/84 parentheses; typography 14/14 and 33/33; site 167/167 and 317/317. |
 | CSS token references | **PASS static:** 78 token definitions, 66 distinct uses; the only missing use is the intentional `var(--header-height, 5rem)` fallback. |
 | CSS cleanup | **PASS static:** brand__status, hours-panel__value, and placeholder-note removed; the new logo, media, and hours-table classes have rules; no current HTML class lacks a rule except the JavaScript-added dialog-open state. Repeated selectors are intentional theme/state/media overrides, not accidental duplicates. |
 | JavaScript | **PASS:** `node --check js/booking.js`; 6 listeners, all with existing targets; no `fetch`, `XMLHttpRequest`, `sendBeacon`, or `WebSocket`. |
-| Performance budgets | **PASS:** 30,805 bytes CSS; 2,964 bytes JS; 0 external image bytes; 0 hero bytes. |
+| Performance budgets | **PASS:** 32,614 bytes CSS; 2,964 bytes JS; 0 external image bytes; 0 hero bytes. |
 | Crawl files | **PASS static:** `sitemap.xml` parses as XML and has one `loc`; `robots.txt` contains `Allow: /` and `Sitemap:`. The values remain placeholders. |
 | Git hygiene | **PASS:** `git diff --check` reports no whitespace errors. |
 | Browser console and failed requests | **Not run** — no browser. HTTP smoke tests cannot detect console errors or rendered request failures. |
